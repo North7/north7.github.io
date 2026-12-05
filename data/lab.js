@@ -2,14 +2,14 @@
 // 欄位說明見 README.md。網址可以寫完整網址，或寫相對於 site 的路徑（例如 '#news'、'en/'）。
 // 英文版：每一筆都可以帶 en。字串＝英文標題；物件＝要換成英文的欄位（例如 { tagline, desc }，網址也可以換）。沒寫的就沿用中文。
 window.LAB = {
-  updated: '2026-11-25',
+  updated: '2026-12-05',
   owner: {
     name: 'Aron',
     github: 'https://github.com/North7',
-    x: 'https://x.com/songpu717',
-    xHandle: '@songpu717',
+    x: 'https://x.com/aronlabX',
+    xHandle: '@aronlabX',
     // 2026-11-12：個人主頁先不放在 Aron Lab，聯絡只留 GitHub、X、email
-    email: 'songpu717@hotmail.com',
+    email: 'aronlabX@hotmail.com',
   },
 
   domains: { crypto: '加密貨幣', stocks: '股市', sport: '運動', health: '健康', work: '職場', family: '家庭' },
@@ -97,7 +97,7 @@ window.LAB = {
         { t: '今日分享圖（中文）', u: 'data/share.png', type: 'data', en: "Today's share image (Chinese)" },
         { t: '今日分享圖（English）', u: 'data/share-en.png', type: 'data', en: "Today's share image (English)" },
         { t: '當日數據 latest.json', u: 'data/latest.json', type: 'data', en: "Today's data latest.json" },
-        { t: 'X @songpu717', u: 'https://x.com/songpu717', type: 'social' },
+        { t: 'X @aronlabX', u: 'https://x.com/aronlabX', type: 'social' },
         { t: '原始碼', u: 'https://github.com/North7/daybreak', type: 'repo', en: 'Source code' },
       ],
       // 宣傳素材：原始檔在 daybreak-ops 的 ops/video/out/daybreak-showcase-v4*.mp4（沒進 git），這裡放網頁用的 -small 版（畫質一樣、檔案小一半）。
