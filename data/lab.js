@@ -9,7 +9,7 @@ window.LAB = {
     x: 'https://x.com/aronlabX',
     xHandle: '@aronlabX',
     // 2026-11-12：個人主頁先不放在 Aron Lab，聯絡只留 GitHub、X、email
-    email: 'aronlabX@hotmail.com',
+    email: 'songpu717@hotmail.com',
   },
 
   domains: { crypto: '加密貨幣', stocks: '股市', sport: '運動', health: '健康', work: '職場', family: '家庭' },
