@@ -2,7 +2,7 @@
 // 欄位說明見 README.md。網址可以寫完整網址，或寫相對於 site 的路徑（例如 '#news'、'en/'）。
 // 英文版：每一筆都可以帶 en。字串＝英文標題；物件＝要換成英文的欄位（例如 { tagline, desc }，網址也可以換）。沒寫的就沿用中文。
 window.LAB = {
-  updated: '2026-12-05',
+  updated: '2026-12-08',
   owner: {
     name: 'Aron',
     github: 'https://github.com/North7',
@@ -478,6 +478,35 @@ window.LAB = {
         },
       },
     },
+    {
+      id: 'earbud', no: '11', name: 'Earbud', zh: '小耳朵',
+      color: '#14B88A',
+      domains: ['family'], kind: '英文聽力',
+      status: 'live', cadence: '平日早上自動更新',
+      started: '2026-12-08',
+      tagline: '每天聽一點英文：ICRT 的兒童英文新聞，播到哪句亮哪句。',
+      desc: '給小朋友用手機聽 ICRT 的 News for Kids（國小）和 News Bites（國中）。打開就是今天那一集，字稿播到哪句亮哪句，點一句就從那句開始；可以一句一句跳、放慢速度、單句重複，聽完有單字卡和小測驗。搜尋看意思，搜「森林大火」也找得到 bushfire 那集。中文預設藏起來，點了才看。非官方，內容版權屬於 ICRT。',
+      facts: ['播到哪句亮哪句', '國小・國中兩個節目', '2021 年起兩千多集'],
+      en: {
+        zh: 'A little English every day', kind: 'English listening', cadence: 'Updates weekday mornings', sectionsLabel: 'Show', ui: 'zh',
+        tagline: 'A little English every day: ICRT news for kids, with each sentence lighting up as it plays.',
+        desc: "ICRT's News for Kids (elementary) and News Bites (junior high), made easy to listen to on a phone. It opens on today's episode; the transcript lights up sentence by sentence and you can tap any sentence to start from there. Skip by sentence, slow it down or repeat one line, then try the word cards and a short quiz. Search works by meaning, so “bushfire” turns up when you search for forest fires. Chinese stays hidden until you tap. Unofficial; all content belongs to ICRT.",
+        facts: ['Each sentence lights up as it plays', 'Two shows: elementary and junior high', 'Over 2,000 episodes since 2021'],
+      },
+      site: 'https://earbud.aronlab.dev/',
+      repo: 'https://github.com/North7/earbud',
+      cover: 'assets/covers/earbud.jpg',
+      logo: '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F4F2EC"/><g transform="translate(10 10) scale(1.5714)"><path d="M14 1A13 13 0 0 1 27 14A13 13 0 0 1 14 27H5A4 4 0 0 1 1 23V14A13 13 0 0 1 14 1Z" fill="#14B88A"/><path d="M9.2 16.2a4.8 4.8 0 0 1 9.6 0" fill="none" stroke="#F4F2EC" stroke-width="2.8" stroke-linecap="round"/></g></svg>',
+      sectionsLabel: '節目',
+      sections: [
+        { n: '01', t: 'News for Kids · 國小', en: 'News for Kids · elementary' },
+        { n: '02', t: 'News Bites · 國中', en: 'News Bites · junior high' },
+      ],
+      links: [
+        { t: '內容來源：ICRT News Lunchbox', u: 'https://www.icrt.com.tw/news_lunchbox.php?mlevel1=7&mlevel2=96', type: 'data', en: 'Source: ICRT News Lunchbox' },
+        { t: '原始碼', u: 'https://github.com/North7/earbud', type: 'repo', en: 'Source code' },
+      ],
+    },
   ],
 
   // 作品集（案例研究）
@@ -635,5 +664,6 @@ window.LAB = {
     { d: '2026-11-24', p: 'peelback', t: '介紹片上線：粒子聚成車、一層一層拆開、四台照真實比例，第一次來自動播放', en: 'Intro film live: particles form the car, it peels apart layer by layer, then all four at true scale; plays on a first visit' },
     { d: '2026-11-25', p: 'peelback', t: '產品案例上線（中英雙語）：策略、六條原則、八個關鍵取捨、真實度標準與實際畫面', en: 'Case study live in Chinese and English: strategy, six principles, eight key decisions, the accuracy bar and real screens' },
     { d: '2026-11-25', p: 'peelback', t: '宣傳影片：86 秒，介紹片加上 iPad 上真的操作四台車，配樂自己合成', en: 'Promo video: 86 seconds, the intro film plus real use of all four vehicles on an iPad, with a self-made score' },
+    { d: '2026-12-08', p: 'earbud', t: '上線：News for Kids（國小）和 News Bites（國中），逐句字稿、看意思的搜尋、可以放到手機桌面', en: 'Live: News for Kids (elementary) and News Bites (junior high), with sentence-by-sentence transcripts, search by meaning and an add-to-home-screen option' },
   ],
 };

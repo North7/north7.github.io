@@ -224,6 +224,8 @@
     paypulse: () => '<circle class="hm2 hm-ring" cx="50" cy="50" r="20"/><circle class="hm1 hm-coin" cx="50" cy="50" r="20"/>',
     peelback: () => '<path class="hm2" d="M14 74L50 58 86 74 50 90z" opacity=".5"/><path class="hm2" d="M14 56L50 40 86 56 50 72z"/><path class="hm1 hm-hop" d="M14 34L50 18 66 25 67 44 50 52z"/>',
     everkeep: () => '<rect class="hm2" x="18" y="80" width="64" height="6"/><path class="ho1" d="M31 80V52a19 19 0 0 1 38 0v28" stroke-width="7" stroke-linecap="round"/><circle class="hm1 hm-hop" cx="50" cy="68" r="6.5"/>',
+    // Earbud：四行字稿，播到哪句亮哪句（輪流亮起、播過的變淡）
+    earbud: () => [72, 58, 66, 40].map((w, i) => `<rect class="hm1 hm-rd" style="animation-delay:${i * 0.8}s" x="14" y="${23 + i * 16}" width="${w}" height="8"/>`).join(''),
   };
   const markOf = (p) => {
     const u = `hm${++hmN}`, f = MARKS[p.id];

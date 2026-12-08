@@ -27,6 +27,7 @@ SHOTS=(
   peelback-case  "https://aronlab.dev/peelback/case-study/?lang=zh"
   peelback-case-en "https://aronlab.dev/peelback/case-study/en/?lang=en"
   peelback       "https://peelback.aronlab.dev/"
+  earbud         "https://earbud.aronlab.dev/"
   paypulse       "https://paypulse.aronlab.dev/?lang=zh"
   paypulse-en    "https://paypulse.aronlab.dev/?lang=en"
 )
