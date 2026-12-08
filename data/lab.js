@@ -490,7 +490,7 @@ window.LAB = {
       en: {
         zh: 'A little English every day', kind: 'English listening', cadence: 'Updates weekday mornings', sectionsLabel: 'Show', ui: 'zh',
         tagline: 'A little English every day: ICRT news for kids, with each sentence lighting up as it plays.',
-        desc: "ICRT's News for Kids (elementary) and News Bites (junior high), made easy to listen to on a phone. It opens on today's episode; the transcript lights up sentence by sentence and you can tap any sentence to start from there. Skip by sentence, slow it down or repeat one line, then try the word cards and a short quiz. Search works by meaning, so “bushfire” turns up when you search for forest fires. Chinese stays hidden until you tap. Unofficial; all content belongs to ICRT.",
+        desc: "ICRT's News for Kids (elementary) and News Bites (junior high), made easy to listen to on a phone. It opens on today's episode; the transcript lights up sentence by sentence and you can tap any sentence to start from there. Skip by sentence, slow it down or repeat one line, then try the word cards and a short quiz. Search works by meaning, so 'bushfire' turns up when you search for forest fires. Chinese stays hidden until you tap. Unofficial; all content belongs to ICRT.",
         facts: ['Each sentence lights up as it plays', 'Two shows: elementary and junior high', 'Over 2,000 episodes since 2021'],
       },
       site: 'https://earbud.aronlab.dev/',
