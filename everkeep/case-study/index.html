@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://aronlab.dev/everkeep/case-study/">
-<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/everkeep/case-study/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/everkeep/case-study/">
 <link rel="alternate" hreflang="en" href="https://aronlab.dev/everkeep/case-study/en/">
 <link rel="alternate" hreflang="x-default" href="https://aronlab.dev/everkeep/case-study/">
 <script>
@@ -19,7 +19,9 @@
     try { s = localStorage.getItem('lab.lang'); } catch (e) {}
     var g = h.dataset.geo, geo = /^[A-Z]{2}$/.test(g || '') ? (/^(TW|HK|MO|CN)$/.test(g) ? 'zh' : 'en') : null;
     var l = q === 'en' || q === 'zh' ? q : s === 'en' || s === 'zh' ? s : geo || ([].concat(navigator.languages || navigator.language || []).some(function (x) { return /^zh/i.test(x); }) ? 'zh' : 'en');
-    if (l === 'en') location.replace('/everkeep/case-study/en/' + location.hash);
+    // 2026-12-19 搜尋引擎（Googlebot 從美國抓）不自動轉英文版，不然中文版會被當成英文版的重複頁；網址或自己選過的語言照轉
+    var bot = /bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent || '');
+    if (l === 'en' && (!bot || q === 'en' || s === 'en')) location.replace('/everkeep/case-study/en/' + location.hash);
   })();
 </script>
 <meta name="description" content="把孩子會壞掉的手作照實物重建成 3D，放進一座小島和一間展覽室：機會、策略、原則、決策紀錄、品質標準與實際畫面。">
