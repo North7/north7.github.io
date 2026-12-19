@@ -1,0 +1,5 @@
+# Aron Lab：全部開放；各作品在自己的子網域（daybreak.aronlab.dev 等），有各自的 robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://aronlab.dev/sitemap.xml

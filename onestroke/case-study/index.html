@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://aronlab.dev/onestroke/case-study/">
-<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/onestroke/case-study/?lang=zh">
+<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/onestroke/case-study/">
 <link rel="alternate" hreflang="en" href="https://aronlab.dev/onestroke/case-study/en/">
 <link rel="alternate" hreflang="x-default" href="https://aronlab.dev/onestroke/case-study/">
 <script>
@@ -20,7 +20,9 @@
     try { s = localStorage.getItem('lab.lang'); } catch (e) {}
     var g = h.dataset.geo, geo = /^[A-Z]{2}$/.test(g || '') ? (/^(TW|HK|MO|CN)$/.test(g) ? 'zh' : 'en') : null;
     var l = q === 'en' || q === 'zh' ? q : s === 'en' || s === 'zh' ? s : geo || ([].concat(navigator.languages || navigator.language || []).some(function (x) { return /^zh/i.test(x); }) ? 'zh' : 'en');
-    if (l === 'en') location.replace('/onestroke/case-study/en/' + location.hash);
+    // 2026-12-19 搜尋引擎（Googlebot 從美國抓）不自動轉英文版，不然中文版會被當成英文版的重複頁；網址或自己選過的語言照轉
+    var bot = /bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent || '');
+    if (l === 'en' && (!bot || q === 'en' || s === 'en')) location.replace('/onestroke/case-study/en/' + location.hash);
   })();
 </script>
 <meta name="description" content="用一段手機影片看懂每一拍的網球揮拍分析產品：問題、原則、架構、決策紀錄、驗證與實際畫面。">
