@@ -28,27 +28,21 @@
 <meta property="og:image" content="https://aronlab.dev/assets/covers/jarvis-case.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/jarvis/case-study/img/icon.png">
-<meta name="theme-color" content="#F3F3F5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D1016">
 <title>Jarvis｜產品案例 · Aron</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
 /* 版面：長捲動的產品案例，電腦左邊目錄，手機右下角一顆進度圓環，點了展開目錄 */
 :root {
-  --bg: #F3F3F5; --card: #FCFCFD; --card2: #E9E9EE; --line: #DBDCE3; --fg: #1A1D24; --muted: #5F656F;
-  --accent: #0F68C4; --accent-t: #0F68C4; --accent2: #DC2F6C; --on-accent: #FFFFFF; --soft: rgba(15, 104, 196, .09); --frame: #E9E9EE;
+  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
+  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark;
   --display: "Inter Tight", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
   --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --gut: max(22px, env(safe-area-inset-left, 0px)); --gut-r: max(22px, env(safe-area-inset-right, 0px));
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
-  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
-  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
