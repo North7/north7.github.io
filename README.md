@@ -16,7 +16,7 @@
 | 08 | [PayPulse 薪跳](https://paypulse.aronlab.dev/) | 上班鼓勵器：即時顯示今天已經賺了多少 | 已上線 · 每秒跳動 |
 | 09 | [Everkeep](https://everkeep.aronlab.dev/) | 小朋友的作品照照片重建成 3D：小島和展覽室（[產品案例](https://aronlab.dev/everkeep/case-study/)，中英雙語） | 已上線 · 有新作品就加 |
 | 10 | [剝剝看 Peelback](https://peelback.aronlab.dev/) | 給小朋友的 3D 交通工具，一層一層拆開：公車、飛機、汽車、高鐵（[產品案例](https://aronlab.dev/peelback/case-study/)，中英雙語） | 已上線 · 有新的車就加 |
-| 11 | Jarvis | 跑在自己 Mac 上的語音助理：叫名字就開始聽，邊講邊把內容畫出來（[產品案例](https://aronlab.dev/jarvis/case-study/)，中英雙語） | 自用 · 本機 |
+| 11 | [Jarvis](https://github.com/North7/jarvis) | 跑在自己 Mac 上的語音助理：叫名字就開始聽，邊講邊把內容畫出來（[產品案例](https://aronlab.dev/jarvis/case-study/)，中英雙語） | 自用 · 公開版在 GitHub |
 
 ## 頁面
 
