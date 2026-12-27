@@ -512,7 +512,7 @@ window.LAB = {
         { n: '10', t: '下一步', u: '#next', en: "What's next" },
       ],
       links: [
-        { t: '產品案例：給 AI 一個聲音和身體，叫一聲就在', u: 'https://aronlab.dev/jarvis/case-study/', type: 'case', en: { t: 'Case study: giving an AI a voice and a body', u: 'https://aronlab.dev/jarvis/case-study/en/' } },
+        { t: '產品案例：你也可以擁有自己的 Jarvis', u: 'https://aronlab.dev/jarvis/case-study/', type: 'case', en: { t: 'Case study: you can have your own Jarvis', u: 'https://aronlab.dev/jarvis/case-study/en/' } },
         { t: '原始碼', u: 'https://github.com/North7/jarvis', type: 'repo', en: 'Source code' },
       ],
       // 2026-12-27 宣傳影片：真的介面一格一格錄的，對話是示範、等待時間有縮短；配樂、音效用程式合成，人聲是本機語音模型。
@@ -659,7 +659,7 @@ window.LAB = {
     },
     {
       id: 'jarvis-case', product: 'jarvis',
-      title: '給 AI 一個聲音和身體，叫一聲就在',
+      title: '你也可以擁有自己的 Jarvis',
       sub: 'Jarvis 產品案例',
       desc: 'AI 已經很會做事，卻還關在聊天框裡。我做了一個跑在自己 Mac 上的語音助理，用八個關鍵取捨處理叫得醒、插得了話、什麼要先問過人，以及什麼時候停下功能、只修穩定度。',
       meta: [['角色', '產品負責人（定位、體驗、信任邊界與取捨）'], ['階段', '每天自用；公開版在 GitHub'], ['形態', 'Mac 語音助理；中文、英文']],
@@ -670,7 +670,7 @@ window.LAB = {
       ],
       // 中英雙語：英文版在 en/，案例頁自己依 IP 地區選預設語言（functions/jarvis/case-study/）
       en: {
-        title: 'Giving an AI a voice and a body',
+        title: 'You can have your own Jarvis',
         sub: 'Jarvis case study',
         desc: 'AI can already do the work, but it still lives in a chat box. I built a voice assistant that runs on my own Mac, and used eight key decisions to settle how it wakes, how it yields, what needs a human first, and when to stop adding features and fix stability.',
         meta: [['Role', 'Product owner (positioning, experience, trust boundaries and trade-offs)'], ['Stage', 'In daily personal use; public version on GitHub'], ['Form', 'Voice assistant for Mac; Chinese and English']],
