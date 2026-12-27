@@ -494,7 +494,7 @@ window.LAB = {
         facts: ['Wakes to its name, yields when you speak', '27 figures you can take apart', 'Always asks before anything irreversible'],
       },
       site: null,
-      repo: null,
+      repo: 'https://github.com/North7/jarvis',
       cover: 'assets/covers/jarvis.jpg',
       logo: '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#10141d"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M32 13a19 19 0 0 0-19 19 19 19 0 0 0 19 19" stroke="#46AAFF"/><path d="M32 13a19 19 0 0 1 19 19 19 19 0 0 1-19 19" stroke="#FF62B0"/></g><g fill="#46AAFF"><circle cx="18.6" cy="18.6" r="4"/><circle cx="13" cy="36" r="3"/><circle cx="24" cy="49.2" r="3.6"/></g><g fill="#FF62B0"><circle cx="45.4" cy="18.6" r="3.2"/><circle cx="50.6" cy="35" r="4"/><circle cx="40" cy="49.2" r="3"/></g></svg>',
       sectionsLabel: '產品案例章節',
@@ -513,6 +513,7 @@ window.LAB = {
       ],
       links: [
         { t: '產品案例：給 AI 一個聲音和身體，叫一聲就在', u: 'https://aronlab.dev/jarvis/case-study/', type: 'case', en: { t: 'Case study: giving an AI a voice and a body', u: 'https://aronlab.dev/jarvis/case-study/en/' } },
+        { t: '原始碼', u: 'https://github.com/North7/jarvis', type: 'repo', en: 'Source code' },
       ],
       // 2026-12-27 宣傳影片：真的介面一格一格錄的，對話是示範、等待時間有縮短；配樂、音效用程式合成，人聲是本機語音模型。
       // 原檔（14 Mbps，219 MB）和重出影片的工具在 ~/jarvis-release/promo/，沒進 git；這裡是網頁用的 1.35 Mbps 版（Cloudflare Pages 單檔上限 25 MB）
@@ -661,7 +662,7 @@ window.LAB = {
       title: '給 AI 一個聲音和身體，叫一聲就在',
       sub: 'Jarvis 產品案例',
       desc: 'AI 已經很會做事，卻還關在聊天框裡。我做了一個跑在自己 Mac 上的語音助理，用八個關鍵取捨處理叫得醒、插得了話、什麼要先問過人，以及什麼時候停下功能、只修穩定度。',
-      meta: [['角色', '產品負責人（定位、體驗、信任邊界與取捨）'], ['階段', '每天自用；公開版已整理，還沒發布'], ['形態', 'Mac 語音助理；中文、英文']],
+      meta: [['角色', '產品負責人（定位、體驗、信任邊界與取捨）'], ['階段', '每天自用；公開版在 GitHub'], ['形態', 'Mac 語音助理；中文、英文']],
       url: 'https://aronlab.dev/jarvis/case-study/',
       cover: 'assets/covers/jarvis-case.jpg',
       chapters: [
@@ -672,7 +673,7 @@ window.LAB = {
         title: 'Giving an AI a voice and a body',
         sub: 'Jarvis case study',
         desc: 'AI can already do the work, but it still lives in a chat box. I built a voice assistant that runs on my own Mac, and used eight key decisions to settle how it wakes, how it yields, what needs a human first, and when to stop adding features and fix stability.',
-        meta: [['Role', 'Product owner (positioning, experience, trust boundaries and trade-offs)'], ['Stage', 'In daily personal use; public version prepared, not released'], ['Form', 'Voice assistant for Mac; Chinese and English']],
+        meta: [['Role', 'Product owner (positioning, experience, trust boundaries and trade-offs)'], ['Stage', 'In daily personal use; public version on GitHub'], ['Form', 'Voice assistant for Mac; Chinese and English']],
         url: 'https://aronlab.dev/jarvis/case-study/en/',
         cover: 'assets/covers/jarvis-case-en.jpg',
         chapters: [
@@ -709,5 +710,6 @@ window.LAB = {
     { d: '2026-11-25', p: 'peelback', t: '產品案例上線（中英雙語）：策略、六條原則、八個關鍵取捨、真實度標準與實際畫面', en: 'Case study live in Chinese and English: strategy, six principles, eight key decisions, the accuracy bar and real screens' },
     { d: '2026-11-25', p: 'peelback', t: '宣傳影片：86 秒，介紹片加上 iPad 上真的操作四台車，配樂自己合成', en: 'Promo video: 86 seconds, the intro film plus real use of all four vehicles on an iPad, with a self-made score' },
     { d: '2026-12-27', p: 'jarvis', t: '產品案例（中英雙語）和 125 秒宣傳影片上線', en: 'Case study in Chinese and English, plus a 125-second promo video' },
+    { d: '2026-12-27', p: 'jarvis', t: '公開版放上 GitHub，可以裝在自己的 Mac 上', en: 'Public version on GitHub, ready to install on your own Mac' },
   ],
 };
