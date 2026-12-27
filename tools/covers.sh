@@ -2,7 +2,7 @@
 # 重拍作品封面：用 Chrome 無頭模式截各作品的線上首頁，存成 assets/covers/<名稱>.jpg（1200×750）。
 # 用法：tools/covers.sh            全部重拍
 #       tools/covers.sh daybreak   只拍一個
-# Baseline 是私人資料，不截圖；OneStroke 的封面取自產品案例頁的圖。
+# Baseline 是私人資料，不截圖；OneStroke 的封面取自產品案例頁的圖；Jarvis 沒有網站，封面取自宣傳影片的原始畫面。
 set -e
 cd "${0:A:h}/.."
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -27,6 +27,8 @@ SHOTS=(
   peelback-case  "https://aronlab.dev/peelback/case-study/?lang=zh"
   peelback-case-en "https://aronlab.dev/peelback/case-study/en/?lang=en"
   peelback       "https://peelback.aronlab.dev/"
+  jarvis-case    "https://aronlab.dev/jarvis/case-study/?lang=zh"
+  jarvis-case-en "https://aronlab.dev/jarvis/case-study/en/?lang=en"
   paypulse       "https://paypulse.aronlab.dev/?lang=zh"
   paypulse-en    "https://paypulse.aronlab.dev/?lang=en"
 )

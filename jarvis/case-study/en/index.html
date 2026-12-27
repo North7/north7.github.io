@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://aronlab.dev/jarvis/case-study/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/jarvis/case-study/">
+<link rel="alternate" hreflang="en" href="https://aronlab.dev/jarvis/case-study/en/">
+<link rel="alternate" hreflang="x-default" href="https://aronlab.dev/jarvis/case-study/">
+<script>
+  // Jarvis 產品案例（產品經理角度），版型和語言規則沿用剝剝看案例；顏色用產品預設的「藍粉」。案例裡不寫具體的人名。
+  if (location.hostname === 'north7.github.io') location.replace('https://aronlab.dev' + location.pathname + location.search + location.hash);
+  else (function () {
+    var q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('lab.lang'); } catch (e) {}
+    var l = q === 'en' || q === 'zh' ? q : s;
+    if (l === 'zh') location.replace('/jarvis/case-study/' + location.hash);
+  })();
+</script>
+<meta name="description" content="A voice assistant that runs on your own Mac: opportunity, users, strategy, principles, eight key decisions, the reliability bar and real screens.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jarvis | Case study · Aron">
+<meta property="og:description" content="A voice assistant that runs on your own Mac: opportunity, users, strategy, principles, eight key decisions, the reliability bar and real screens.">
+<meta property="og:url" content="https://aronlab.dev/jarvis/case-study/en/">
+<meta property="og:image" content="https://aronlab.dev/assets/covers/jarvis-case-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/jarvis/case-study/img/icon.png">
+<meta name="theme-color" content="#F3F3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+<title>Jarvis | Case study · Aron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* 版面：長捲動的產品案例，電腦左邊目錄，手機右下角一顆進度圓環，點了展開目錄 */
+:root {
+  --bg: #F3F3F5; --card: #FCFCFD; --card2: #E9E9EE; --line: #DBDCE3; --fg: #1A1D24; --muted: #5F656F;
+  --accent: #0F68C4; --accent-t: #0F68C4; --accent2: #DC2F6C; --on-accent: #FFFFFF; --soft: rgba(15, 104, 196, .09); --frame: #E9E9EE;
+  --display: "Inter Tight", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gut: max(22px, env(safe-area-inset-left, 0px)); --gut-r: max(22px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
+  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
+  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.8 var(--body); margin: 0; padding-left: var(--gut); padding-right: var(--gut-r); }
+@media (min-width: 901px) { body { padding-left: clamp(32px, 4vw, 56px); padding-right: clamp(32px, 4vw, 56px); } }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 48px 110px; display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 56px; }
+
+/* 品牌 */
+.brand { display: flex; align-items: center; gap: 10px; font: 700 19px var(--display); letter-spacing: -.01em; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand small { font: 500 12px var(--body); color: var(--muted); letter-spacing: .08em; margin-left: 2px; }
+.mk-ink { fill: var(--fg); }
+.mk-acc { fill: var(--accent); }
+
+/* 目錄 */
+nav.toc { position: sticky; top: calc(28px + env(safe-area-inset-top, 0px)); align-self: start; display: flex; flex-direction: column; gap: 2px; font: 500 13.5px/1.4 var(--body); }
+.who { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); margin: 6px 0 18px; text-decoration: none; }
+.who:hover { color: var(--fg); }
+nav.toc a { color: var(--muted); text-decoration: none; padding: 5px 0 5px 13px; border-left: 2px solid var(--line); }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--fg); outline: none; }
+nav.toc a.on { color: var(--fg); border-left-color: var(--accent); }
+nav.toc a.who { border-left: 0; padding: 0; }
+
+main { min-width: 0; display: flex; flex-direction: column; gap: 96px; }
+section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 28px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 12px; height: 7px; background: var(--accent); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+h1 { font: 900 clamp(34px, 5.4vw, 58px)/1.16 var(--body); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 em, h2 em { font-style: normal; color: var(--accent-t); }
+.nb { display: inline-block; }   /* 標題按詞組換行，不在詞中間斷開 */
+h2 { font: 900 clamp(25px, 3.3vw, 34px)/1.3 var(--body); margin: 0; text-wrap: balance; }
+h3 { font: 700 17px/1.5 var(--body); margin: 0; }
+p { margin: 0; max-width: 66ch; }
+.lede { font-size: 18px; line-height: 1.85; color: var(--muted); max-width: 58ch; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ul.plain { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 7px; }
+ul.plain li::marker { color: var(--accent); }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+q { quotes: "「" "」"; }
+
+/* 開頭 */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 44px; align-items: center; }
+.hero .txt { display: flex; flex-direction: column; gap: 24px; }
+.hv { justify-self: end; width: min(100%, 300px); display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; padding-top: 20px; border-top: 1px solid var(--line); margin: 0; }
+.meta dt { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.meta dd { margin: 0; font-weight: 500; font-size: 15px; line-height: 1.6; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 14px/1 var(--body); padding: 13px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
+.btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 2px; }
+
+/* 關鍵數字 */
+.nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.nums li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.nums b { font: 700 clamp(28px, 3.3vw, 38px)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nums b small { font: 700 15px var(--body); margin-left: 3px; letter-spacing: 0; }
+.nums li:first-child b { color: var(--accent-t); }
+.nums span { font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+/* 三段路線 */
+.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.stage { padding: 20px 22px 6px 0; display: flex; flex-direction: column; gap: 10px; position: relative; min-width: 0; }
+.stage + .stage { padding-left: 22px; border-left: 1px solid var(--line); }
+.stage::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: transparent; }
+.stage.now::before { background: var(--accent); right: 22px; }
+.stage .k { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.pill { font: 700 11.5px/1 var(--body); letter-spacing: 0; padding: 5px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; text-transform: none; }
+.stage.now .pill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.stage h3 { font-size: 19px; }
+.stage dl { margin: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 10px; font-size: 14.5px; line-height: 1.7; }
+.stage dt { color: var(--muted); font-size: 13px; line-height: 1.95; }
+.stage dd { margin: 0; }
+
+/* 產品原則 */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.rule { display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rule h3 { font-size: 18px; display: flex; gap: 10px; align-items: baseline; }
+.rule h3 span { font: 600 12px var(--mono); color: var(--accent-t); letter-spacing: .1em; }
+.rule p { color: var(--muted); font-size: 15px; }
+
+/* 體驗架構：一條流程，第四站分成兩條路 */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.st { position: relative; padding: 16px 18px 16px 0; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.st::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+.st::after { content: ""; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.st.key::after { background: var(--accent); border-color: var(--accent); }
+.st .n { font: 600 11.5px var(--mono); letter-spacing: .12em; color: var(--muted); margin-top: 8px; }
+.st b { font: 700 15.5px/1.4 var(--body); }
+.st small { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.st .fork { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.st .fork div { padding-left: 12px; border-left: 2px solid var(--accent); display: flex; flex-direction: column; gap: 2px; }
+.st .fork div b { font-size: 15px; }
+
+/* 四台車的層：每一格就是產品裡層數列的一格 */
+.layers { display: flex; flex-direction: column; }
+.ly { display: grid; grid-template-columns: 170px minmax(0, 1fr) 200px; gap: 18px; padding: 15px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.ly:last-child { border-bottom: 1px solid var(--line); }
+.ly .lab { font: 700 15px var(--body); }
+.ly .lab span { display: block; font: 500 12px var(--mono); letter-spacing: .08em; color: var(--muted); margin-top: 2px; }
+.ly .act { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.ly .act b { color: var(--fg); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--body); padding: 7px 11px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+.chip i { font: 600 10.5px var(--mono); font-style: normal; color: var(--muted); }
+.chips .arr { color: var(--muted); font-size: 12px; }
+
+/* 決策紀錄 */
+.decs { display: flex; flex-direction: column; gap: 12px; }
+.dec { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; }
+.dec .when { font: 600 12px/1.5 var(--mono); color: var(--accent-t); letter-spacing: .12em; }
+.dec .when h3 { font: 700 17.5px/1.45 var(--body); color: var(--fg); letter-spacing: 0; margin-top: 8px; }
+.dec dl { margin: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 9px 14px; }
+.dec dt { font: 500 12.5px/1.95 var(--body); color: var(--muted); }
+.dec dd { margin: 0; }
+.dec dd.out { font-weight: 500; }
+.dec dd.out::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.dec .chip { font-size: 12.5px; padding: 6px 10px; margin: 0 2px 5px 0; }
+.dec .chip.pick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.dirs figure img { border-radius: 10px; }
+.dirs figcaption { font-size: 12.5px; }
+
+/* 品質標準 */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 600 12px var(--mono); letter-spacing: .12em; color: var(--accent-t); }
+.steps b { font-size: 16px; }
+.steps span { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.lesson { background: var(--soft); border-radius: 16px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; }
+.lesson b { flex: none; font: 600 12px/1.9 var(--mono); letter-spacing: .12em; color: var(--accent-t); }
+.lesson p { font-size: 15px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); background: var(--frame); }
+figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+figcaption b { color: var(--fg); margin-right: 6px; }
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 24px; }
+table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: 15px; }
+th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.65; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.guess { color: var(--muted); font-size: 14px; }
+td.res { font: 700 15px/1.5 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.res s { color: var(--muted); font-weight: 500; text-decoration-thickness: 1px; margin-right: 6px; }
+td.res em { font-style: normal; color: var(--accent-t); }
+td.res.no { color: var(--muted); font-family: var(--body); font-weight: 500; white-space: normal; }
+
+/* 產品畫面 */
+.tour { display: flex; flex-direction: column; gap: 56px; }
+.tg { display: flex; flex-direction: column; gap: 18px; }
+.tgh { display: flex; gap: 14px; align-items: flex-start; }
+.tgh p { font-size: 14.5px; margin-top: 4px; }
+.tn { flex: none; font: 600 12.5px/1 var(--mono); color: var(--on-accent); background: var(--accent); border-radius: 8px; padding: 6px 7px; margin-top: 2px; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.phones.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+.ph .fr { border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: var(--frame); aspect-ratio: 390 / 844; }
+.ph .fr img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+.wide img { border-radius: 18px; }
+
+.close { border-top: 1px solid var(--line); padding-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+
+/* 手機目錄：右下角一顆進度圓環，點了從邊緣長出目錄 */
+.mtoc { display: none; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 88px; }
+  nav.toc { display: none; }
+  .mtop { display: flex; flex-direction: column; gap: 2px; margin-bottom: 28px; }
+  main { gap: 68px; }
+  .hero, .g2, .g3, .rules { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 28px; }
+  .hv { justify-self: center; width: min(100%, 280px); }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums li:first-child { grid-column: 1 / -1; }
+  .road { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .stage, .stage + .stage { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .stage.now::before { right: 0; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .st { padding: 0 0 18px 26px; }
+  .st::before { top: 0; bottom: 0; left: 4px; right: auto; width: 1px; height: auto; }
+  .st::after { top: 6px; }
+  .st .n { margin-top: 0; }
+  .ly { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dec { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 20px; }
+  .dec dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .dec dd + dt { margin-top: 10px; }
+  .dec dt { line-height: 1.6; }
+  .dirs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; }
+  .dirs figure { flex: none; width: 78%; scroll-snap-align: start; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .tbl { padding: 6px 20px; }
+  /* 手機上表格不橫向捲：每一列變成直排，欄名寫在格子前面 */
+  table.stk { min-width: 0; }
+  table.stk thead { display: none; }
+  table.stk tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.stk tr:last-child { border-bottom: 0; }
+  table.stk td { display: block; border: 0; padding: 2px 0; white-space: normal; }
+  table.stk td::before { display: block; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 6px; }
+  table.stk td:first-child { font-size: 16px; }
+  .src td:nth-child(2)::before { content: "BASED ON"; }
+  .src td:nth-child(3)::before { content: "STILL INFERRED"; }
+  .perf td:nth-child(2) { color: var(--muted); font-size: 14px; }
+  .perf td.res { margin-top: 4px; }
+  .phones, .phones.three { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; max-width: none; }
+  .phones > .ph { flex: none; width: min(64vw, 250px); scroll-snap-align: start; }
+  .mtoc { display: block; position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
+}
+@media (min-width: 901px) { .mtop { display: none; } }
+.mbtn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: grid; place-items: center; cursor: pointer; padding: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(20, 21, 19, .08), 0 10px 26px -12px rgba(20, 21, 19, .35); position: relative; }
+.mbtn svg.ring { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); }
+.mbtn svg.ring circle { fill: none; stroke-width: 2.5; }
+.mbtn .bgc { stroke: var(--line); }
+.mbtn .pr { stroke: var(--accent); stroke-linecap: round; }
+.mbtn .ic { width: 18px; height: 18px; }
+.mbtn:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 3px; }
+.mpanel { position: absolute; right: 0; bottom: 62px; width: min(78vw, 280px); background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px;
+  box-shadow: 0 2px 4px rgba(20, 21, 19, .08), 0 24px 48px -18px rgba(20, 21, 19, .4); display: flex; flex-direction: column;
+  transform-origin: 100% 100%; transform: scale(.6); opacity: 0; pointer-events: none; }
+.mtoc.open .mpanel { transform: none; opacity: 1; pointer-events: auto; }
+.mpanel a { text-decoration: none; padding: 10px 12px; border-radius: 12px; font: 500 15px/1.3 var(--body); color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.mpanel a span { font: 500 11.5px var(--mono); letter-spacing: .08em; opacity: .8; }
+.mpanel a.on { color: var(--fg); background: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  nav.toc a { transition: color .15s, border-color .2s; }
+  .mpanel { transition: transform .42s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
+  .mbtn { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+  .mbtn:active { transform: scale(.9); }
+  .btn { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .btn:active { transform: scale(.95); }
+}
+
+/* 語言切換：中／EN 一對膠囊，現在的那個墨色底；電腦放在目錄上方，手機放在品牌右邊 */
+.langseg { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); margin-bottom: 18px; }
+.langseg a, nav.toc .langseg a { border: 0; padding: 5px 11px; border-radius: 99px; font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); text-decoration: none; }
+.langseg a[aria-current="true"], nav.toc .langseg a[aria-current="true"] { background: var(--fg); color: var(--bg); }
+.langseg a:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 2px; }
+.mrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mrow .langseg { margin-bottom: 0; }
+html.leaving main, html.leaving nav.toc { opacity: 0; transform: translateY(6px); }
+@media (prefers-reduced-motion: no-preference) {
+  main, nav.toc { transition: opacity .22s ease, transform .22s ease; }
+  .langseg a { transition: background .25s, color .25s; }
+}
+
+/* 英文版：標題用 Inter Tight，字距收一點 */
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
+h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.08; }
+h2 { line-height: 1.18; }
+
+/* Jarvis 自己的部分：畫面是橫的 16:9；品牌用產品圖示；第二個顏色只用在開頭那條線 */
+.brand img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.eyebrow::before { width: 10px; height: 10px; border-radius: 50%; background: none; border: 2px solid var(--accent); border-right-color: var(--accent2); border-bottom-color: var(--accent2); clip-path: none; }
+.hero.wideh { display: flex; flex-direction: column; align-items: stretch; gap: 34px; }
+.hero.wideh .txt { max-width: 860px; }
+.hero.wideh video, .hero.wideh img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 18px; border: 1px solid var(--line); background: #0d1016; }
+.chip { display: inline-block; }
+.dirs { align-items: start; }
+@media (max-width: 900px) { .src td:nth-child(2)::before { content: "WHERE IT GOES" !important; } .src td:nth-child(3)::before { content: "DEFAULT" !important; } }
+@media (min-width: 901px) { .dirs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="brand"><img src="../img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>Assistant</small></span></div>
+  <a class="who" href="/?lang=en#w-jarvis">← Aron Lab</a>
+  <div class="langseg" role="group" aria-label="語言 Language"><a href="/jarvis/case-study/?lang=zh" data-lang-set="zh" lang="zh-Hant">中</a><a href="/jarvis/case-study/en/?lang=en" data-lang-set="en" lang="en" aria-current="true">EN</a></div>
+  <a href="#problem">Opportunity</a><a href="#users">Users</a><a href="#strategy">Strategy</a><a href="#principles">Principles</a><a href="#architecture">Architecture</a><a href="#decisions">Decision log</a><a href="#quality">Reliability bar</a><a href="#product">Product</a><a href="#method">How I worked</a><a href="#next">What's next</a>
+</nav>
+<main>
+<div class="mtop"><div class="mrow"><div class="brand"><img src="../img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>Assistant</small></span></div><div class="langseg" role="group" aria-label="語言 Language"><a href="/jarvis/case-study/?lang=zh" data-lang-set="zh" lang="zh-Hant">中</a><a href="/jarvis/case-study/en/?lang=en" data-lang-set="en" lang="en" aria-current="true">EN</a></div></div><a class="who" href="/?lang=en#w-jarvis" style="margin-bottom:0">← Aron Lab</a></div>
+<section class="hero wideh" aria-labelledby="t">
+  <div class="txt"><div class="eyebrow">Case study · Jarvis</div>
+    <h1 id="t">Giving an AI <em>a voice and a body</em></h1>
+    <p class="lede">Jarvis is a voice assistant that runs on your own Mac. Say its name and it listens, then draws what it is talking about in light as it speaks. It looks things up, plans trips, works out when to leave, and takes long jobs into the background. Its brain is your own Claude Code, in Chinese or English.</p>
+    <dl class="meta"><div><dt>Role</dt><dd>Product owner: positioning, experience, trust boundaries, every trade-off</dd></div><div><dt>Stage</dt><dd>In daily personal use; a public version is prepared, not released</dd></div><div><dt>Team</dt><dd>Me + an AI coding agent (Claude Code)</dd></div><div><dt>Form</dt><dd>Voice assistant for Mac; Chinese and English</dd></div></dl></div>
+  <figure><video controls playsinline preload="none" poster="/assets/media/jarvis/promo-poster.jpg" src="/assets/media/jarvis/promo.mp4" width="1920" height="1080"></video><figcaption>Promo film, 2 min 5 s, with sound. Real interface, scripted demo, waits shortened.</figcaption></figure>
+</section>
+<ul class="nums" aria-label="Key numbers"><li><b>31<small>/32</small></b><span>wake-ups heard with a TV on, and no false wake in 200 seconds of TV alone (synthetic living-room test)</span></li><li><b>27<small>models</small></b><span>3D figures you can take apart, light up and set in motion, from a Raptor engine to bubble tea</span></li><li><b>29<small>scenarios</small></b><span>to replay against the real page before a release: interruptions, pauses, dropouts, noise</span></li><li><b>5<small>bodies</small></b><span>in six palettes, light and dark, all driven by the same voice</span></li><li><b>0<small>quota</small></b><span>used by app launches, volume, timers, reminders and weather, all handled on the Mac</span></li></ul>
+
+<section id="problem" aria-labelledby="h-problem">
+  <div class="eyebrow">Opportunity</div>
+  <h2 id="h-problem">AI can do the work, but it still lives <em>in a chat box</em></h2>
+  <p>Models can research, read files and operate a computer, yet every request starts with walking to a desk, opening a window and typing. When you are cooking, tidying up or heading out the door, your hands are full. That is when help matters most, and when it is hardest to reach.</p><div class="g3"><div class="card"><h3>What exists</h3><ul class="plain"><li>Chat windows: capable, but you have to sit down and type</li><li>Smart speakers: easy to reach, lost on anything complex</li><li>Voice chat: flows well, leaves nothing behind</li></ul></div><div class="card"><h3>What people want</h3><ul class="plain"><li><b>Within earshot</b>: speak from wherever you are</li><li><b>Finished work</b>: a route you can drive, beyond a paragraph about it</li><li><b>Something to look at</b>: numbers, mechanisms and routes are easier to see than to hear</li></ul></div><div class="card"><h3>Why now</h3><ul class="plain"><li>Claude Code packages web, files and commands into a ready-made brain</li><li>Apple silicon runs natural speech and name detection locally</li><li>AI coding agents let one person cover voice, 3D and system integration</li></ul></div></div>
+</section>
+
+<section id="users" aria-labelledby="h-users">
+  <div class="eyebrow">Users</div>
+  <h2 id="h-users">The first user is me, in the moments when <em>my hands are full</em></h2>
+  <p>This product grew out of daily needs at home. The problems are real; the sample is a single household. Three situations shaped most of the trade-offs.</p><div class="g3"><div class="card"><h3>Working at the desk</h3><p class="muted">Mid-task, one question, no wish to switch windows. The answer should take a sentence or two and stay out of the way.</p></div><div class="card"><h3>Moving around the room</h3><p class="muted">The TV is on and people are talking. It has to hear its name, ignore the TV, and give way when I change my mind mid-answer.</p></div><div class="card"><h3>Getting ready to leave</h3><p class="muted">I know when I need to arrive, I want coffee on the way, and navigation is on my phone. The answer has to be something I can take with me.</p></div></div>
+</section>
+
+<section id="strategy" aria-labelledby="h-strategy">
+  <div class="eyebrow">Strategy</div>
+  <h2 id="h-strategy">Earn <em>daily use from one person</em> before asking anyone else</h2>
+  <p>Most voice assistants go quiet after a few days of novelty. So the first stage watches one thing: at the end of a day, do I still want to call it? Listening, speaking and interrupting had to be solid before new abilities went on top.</p><div class="road"><div class="stage now"><div class="k">01 · Now <span class="pill">In daily use</span></div><h3>Works well for one</h3><dl><dt>Ask</dt><dd>Does it wake, yield and finish well enough to be called every day?</dd><dt>Do</dt><dd>Fix the basics, then add routes, background jobs, film mode and the star map</dd><dt>Get</dt><dd>A local assistant, plus tests that replay 29 conversations</dd></dl></div><div class="stage"><div class="k">02 · Next <span class="pill">Prepared, unreleased</span></div><h3>Installs on another Mac</h3><dl><dt>Ask</dt><dd>Does it still wake on another machine, with another accent?</dd><dt>Do</dt><dd>Strip personal data; one installer with light, recommended and full options</dd><dt>Get</dt><dd>Install success rate, and whether people open it after day one</dd></dl></div><div class="stage"><div class="k">03 · Later <span class="pill">Direction</span></div><h3>There when you leave</h3><dl><dt>Ask</dt><dd>Can the same assistant reach me in the car or outside?</dd><dt>Do</dt><dd>Start with things that travel: routes, lists and documents sent to the phone</dd><dt>Get</dt><dd>What people ask on the move, and whether that earns a mobile entry point</dd></dl></div></div>
+</section>
+
+<section id="principles" aria-labelledby="h-principles">
+  <div class="eyebrow">Principles</div>
+  <h2 id="h-principles">Six rules every <span class="nb">trade-off</span> goes back to</h2>
+  <div class="rules"><div class="rule"><h3><span>01</span>Speak and it works</h3><p>Say the name and the request in one breath. Chinese gets Chinese back, English gets English.</p></div><div class="rule"><h3><span>02</span>Interrupt at any time</h3><p>When you start talking, its voice gives way at once. A cough or an &quot;mm&quot; doesn't count, and it carries on.</p></div><div class="rule"><h3><span>03</span>Answer until it's usable</h3><p>A route question returns the whole route. A research question returns a document you can edit and save.</p></div><div class="rule"><h3><span>04</span>Looking is free, changing asks first</h3><p>Reading pages and maps just happens. Deleting, sending, uploading or spending needs a click on screen.</p></div><div class="rule"><h3><span>05</span>Say where data goes</h3><p>Anything that leaves the Mac names its destination. Travel times, recall and computer control start switched off.</p></div><div class="rule"><h3><span>06</span>Admit when it failed</h3><p>Offline, out of quota, misheard: say why and what to do next. Silence costs the most trust.</p></div></div>
+</section>
+
+<section id="architecture" aria-labelledby="h-architecture">
+  <div class="eyebrow">Experience architecture</div>
+  <h2 id="h-architecture">From a name to <em>something you can use</em></h2>
+  <p>Every conversation follows the same path. The split comes at the third stop: simple things finish on the Mac, thinking goes to Claude, and long jobs move to the background.</p><div class="flow" role="img" aria-label="Flow: wake, listen, route to one of three paths, speak and draw, hand over a result"><div class="st"><span class="n">01</span><b>Wake</b><small>The Mac listens for the name and checks it twice</small></div><div class="st"><span class="n">02</span><b>Listen</b><small>At a pause, judge whether the sentence is done; if not, wait</small></div><div class="st key"><span class="n">03</span><b>Route</b><small>Decide whether this needs the big brain</small></div><div class="st key"><span class="n">04</span><b>Three paths</b><div class="fork"><div><b>Do it</b><small>Volume, timers, reminders, weather</small></div><div><b>Think</b><small>Research, look at the screen, plan a route</small></div><div><b>Background</b><small>Compile, plan, keep watch</small></div></div></div><div class="st"><span class="n">05</span><b>Speak and draw</b><small>Each part lights up as it is named</small></div><div class="st"><span class="n">06</span><b>Hand over</b><small>A route, a document, a short film, a star</small></div></div>
+</section>
+
+<section id="decisions" aria-labelledby="h-decisions">
+  <div class="eyebrow">Decision log</div>
+  <h2 id="h-decisions">Eight key decisions</h2>
+  <div class="decs"><article class="dec"><div class="when">Decision 01<h3>What counts as calling it</h3></div><dl><dt>Context</dt><dd>Name detection fails in two ways: ignoring you, and waking when nobody called. With a TV and people talking, I hit both.</dd><dt>Options</dt><dd><span class="chip">Lower the bar, wake too often</span> <span class="chip">Raise the bar, miss some calls</span> <span class="chip pick">Listen twice and require a match</span></dd><dt>Decision</dt><dd>When something sounds like the name, listen again without any hint and wake only if both agree. In a noisy room, look for whoever suddenly rises above the background and listen from there. A &quot;Can't wake it?&quot; check tells you whether the microphone, the volume or the wording is at fault.</dd><dt>Result</dt><dd class="out">31 of 32 calls heard in a synthetic living room, and no false wake in 200 seconds of TV. The scene is now a permanent test.</dd></dl></article>
+<article class="dec"><div class="when">Decision 02<h3>How to interrupt it</h3></div><dl><dt>Context</dt><dd>Early on it was hard to interrupt by voice. Once made sensitive, a cough could cancel a half-finished search and the answer never came.</dd><dt>Decision</dt><dd>Separate quiet from stop. Start talking and its voice gives way. A &quot;shh&quot; only lowers it: the work goes on and the result stays on screen. &quot;Stop&quot; really stops, says how far it got, and offers to continue.</dd><dt>Trade-off</dt><dd>One more rule to learn, so a line on screen always says which state it is in.</dd><dt>Result</dt><dd class="out">Interrupting became a normal way to talk, and a cough no longer costs an answer.</dd></dl></article>
+<article class="dec"><div class="when">Decision 03<h3>What needs my approval</h3></div><dl><dt>Context</dt><dd>At first every action raised a permission card. Checking a map took three clicks, and soon I was approving without reading, which protects nobody.</dd><dt>Options</dt><dd><span class="chip">Always ask</span> <span class="chip">Allow everything</span> <span class="chip pick">Split by whether it can be undone</span></dd><dt>Decision</dt><dd>Actions that only look go ahead. Actions that change or send something ask, and the answer has to be a click, never a voice. Missed requests wait behind a shield icon, where a late approval releases that one action, once.</dd><dt>Result</dt><dd class="out">The cards that remain are worth reading: the action in large type, the exact content below it.</dd></dl></article>
+<article class="dec"><div class="when">Decision 04<h3>What its body looks like</h3></div><dl><dt>Context</dt><dd>The first version was familiar science fiction: rings, gauges, scan lines. It looked busy, and it looked old.</dd><dt>Options</dt><dd>Several very different bodies, all reacting to the same voice, compared side by side:<div class="dirs"><figure><img src="../img/f5.jpg" alt="Event horizon" loading="lazy" width="960" height="540"><figcaption>Event horizon</figcaption></figure><figure><img src="../img/f7.jpg" alt="Monolith ring" loading="lazy" width="960" height="540"><figcaption>Monolith ring</figcaption></figure><figure><img src="../img/f6.jpg" alt="Silk" loading="lazy" width="960" height="540"><figcaption>Silk</figcaption></figure></div></dd><dt>Decision</dt><dd>Drop the dashboard decoration and keep five cinematic bodies, with the neural net as default. At rest it is a net; stressed syllables send signals along its lines; when thinking it folds into three shells. Text and buttons fade when nobody touches them.</dd><dt>Result</dt><dd class="out">Listening, thinking, speaking, done and failed can be told apart without reading a word.</dd></dl></article>
+<article class="dec"><div class="when">Decision 05<h3>How to draw things</h3></div><dl><dt>Context</dt><dd>Particles used to form a picture of whatever it mentioned. First they looked like emoji. With real photos they gained detail and looked like old prints covered in sand.</dd><dt>Options</dt><dd><div class="dirs two"><figure><img src="../img/dots.jpg" alt="Particle picture" loading="lazy" width="960" height="540"><figcaption>Particle picture</figcaption></figure><figure><img src="../img/holo.jpg" alt="Holographic wireframe" loading="lazy" width="960" height="540"><figcaption>Holographic wireframe</figcaption></figure></div></dd><dt>Decision</dt><dd>Draw structure. Machines become engineering lines; animals, buildings and food show what is inside; weather, trends and routes share the same language. Anything with parts can come apart, and each part lights up as it is named.</dd><dt>Trade-off</dt><dd>Every model needs a parts list, so 27 are built in. Everything else gets an outline, with honestly less detail.</dd><dt>Result</dt><dd class="out">The picture became part of the explanation. If a term is new, look at what lights up.</dd></dl></article>
+<article class="dec"><div class="when">Decision 06<h3>When an answer is finished</h3></div><dl><dt>Context</dt><dd>I asked to arrive by three with coffee on the way. It answered in text: which road, roughly how long. All correct, and I still had to rebuild the route in a map myself.</dd><dt>Decision</dt><dd>Move the finish line to &quot;ready to go&quot;. Pick the café with the smallest detour, count the stop, work back to a departure time, draw the route on real streets, and hand it to the phone with one scan.</dd><dt>Trade-off</dt><dd>This sends locations to Apple Maps, so it is off by default and asks the first time it is needed.</dd><dt>Result</dt><dd class="out">The same rule now applies elsewhere: a place comes with a map, and research comes as something you can edit and keep.</dd></dl></article>
+<article class="dec"><div class="when">Decision 07<h3>Whether simple things need a large model</h3></div><dl><dt>Context</dt><dd>Changing the volume meant waiting seconds for a large model, and it used quota.</dd><dt>Options</dt><dd><span class="chip">Send everything to Claude</span> <span class="chip">Run a small model locally</span> <span class="chip pick">Recognise clear phrasings and act</span></dd><dt>Decision</dt><dd>Common commands are explicit phrasings handled on the Mac, and Claude is told what was done so the next sentence still makes sense. Anything unclear goes up; nothing is guessed. The small local model was rejected: it takes memory and half-understands too often.</dd><dt>Result</dt><dd class="out">Apps, timers, reminders, weather, exchange rates and calendar use no quota. A weather answer within seven days went from about 12 seconds to about 1.</dd></dl></article>
+<article class="dec"><div class="when">Decision 08<h3>When to stop adding features</h3></div><dl><dt>Context</dt><dd>As abilities grew, so did small faults: dictation dropping out, Chinese taken for English. Each was minor. Together they meant not wanting to call it.</dd><dt>Decision</dt><dd>Freeze features and spend a whole release on stability. Turn real incidents into 29 scripts that feed audio to the real page, then break the brain, the models and the network on purpose to see whether it recovers.</dd><dt>Result</dt><dd class="out">The previous release failed 14 of 18 checks from the same scripts. The new one passes them all, and every release now has to.</dd></dl></article></div>
+</section>
+
+<section id="quality" aria-labelledby="h-quality">
+  <div class="eyebrow">Reliability &amp; trust</div>
+  <h2 id="h-quality">Something that listens at home has to <em>be clear and fail well</em></h2>
+  <p>Trust in a voice assistant comes from two things: where the data goes, and what happens when something breaks. Both are written down as part of the product.</p><div class="tbl"><table class="stk src"><thead><tr><th>Data</th><th>Where it goes</th><th>Default</th></tr></thead><tbody><tr><td>Listening for the name</td><td>Stays on this Mac</td><td class="guess">On, can be turned off</td></tr><tr><td>Conversation audio</td><td>Google dictation, or this Mac if you choose</td><td class="guess">Google</td></tr><tr><td>Questions, screen and camera shots</td><td>Your own Claude account</td><td class="guess">Only when you ask</td></tr><tr><td>Location, event places</td><td>Apple Maps, to work out travel time</td><td class="guess">Off</td></tr><tr><td>Past conversations (recall)</td><td>Kept on this Mac; only the matching lines are sent when you ask</td><td class="guess">Off</td></tr><tr><td>Computer control</td><td>The one app window in use goes to your Claude account; passwords and payment pages are off limits</td><td class="guess">Off</td></tr></tbody></table></div><ol class="steps"><li><b>Replay real talk</b><span>A hidden browser opens the real page and hears 29 scenarios</span></li><li><b>Break it on purpose</b><span>Cut the brain, stall a model, pull the microphone, and time the recovery</span></li><li><b>Measure in noise</b><span>TV, background voices, loud and quiet: wake when called, stay asleep when not</span></li><li><b>Measure, then tune</b><span>Thresholds come from Chinese, English and noise samples</span></li><li><b>Read the failures</b><span>Every error has to give a reason and a next step</span></li><li><b>Use it at home</b><span>Install after the tests pass, then listen for what still feels wrong</span></li></ol><div class="lesson"><b>LESSON</b><p>For a while it would not wake from standby at all. Automatic language detection had broken it several releases earlier. Every feature test passed, because none of them started from silence and called its name. Since then, the most common action gets a test before anything new gets built.</p></div><div class="tbl"><table class="stk perf"><thead><tr><th>Item</th><th>What changed</th><th>Result</th></tr></thead><tbody><tr><td>From sending a sentence to the first spoken word</td><td>Start the brain early, trim silence before speech</td><td class="res"><s>3.1 s</s><em>2.0 s</em></td></tr><tr><td>From opening to voice ready</td><td>Prepare only what will be used, save repeated work</td><td class="res"><s>13.2 s</s><em>4.9 s</em></td></tr><tr><td>Voice process memory</td><td>Compress the model, read tables on demand</td><td class="res"><s>about 9 GB</s><em>2.7 GB</em></td></tr><tr><td>Dictation model memory</td><td>8-bit weights, same accuracy on 48 sentences</td><td class="res"><s>1.9 GB</s><em>1.25 GB</em></td></tr><tr><td>What the first word costs</td><td>Another 0.2 to 0.3 s of buffering was added later so speech never breaks mid-sentence</td><td class="res no">Slightly slower than 2.0 s, no gaps</td></tr><tr><td>Not yet verified</td><td>Long-term use on one M4 MacBook Air only; wake rate from synthetic scenes; no outside users yet</td><td class="res no">Stated as is</td></tr></tbody></table></div>
+</section>
+
+<section id="product" aria-labelledby="h-product">
+  <div class="eyebrow">Product</div>
+  <h2 id="h-product">What got built</h2>
+  <p class="lede">All real screens. The demo conversation is in Chinese; the interface also comes in English.</p><div class="tour"><div class="tg"><div class="tgh"><span class="tn">01</span><div><h3>What it names, lights up</h3><p class="muted">While it explains a machine, the picture comes apart in step. The part being named glows with a one-line note. You can click and turn it yourself.</p></div></div><div class="g2"><figure class="wide"><img src="../img/raptor.jpg" alt="Raptor engine wireframe, exploded" width="1440" height="810" loading="lazy"><figcaption><b>Taken apart</b>Raptor engine parts and names</figcaption></figure><figure class="wide"><img src="../img/fire.jpg" alt="Raptor engine firing" width="1440" height="810" loading="lazy"><figcaption><b>Ignition</b>one interruption, done at once</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">02</span><div><h3>When to leave, coffee included</h3><p class="muted">The route runs over real streets and buildings, with times for leaving, coffee and arrival.</p></div></div><div class="g2"><figure class="wide"><img src="../img/route-en.jpg" alt="Route over a wireframe of Taipei" width="1440" height="810" loading="lazy"><figcaption><b>Route</b>Taipei 101 to the Palace Museum with a café stop</figcaption></figure><figure class="wide"><img src="../img/qr.jpg" alt="QR code for the phone" width="1440" height="810" loading="lazy"><figcaption><b>Take it</b>scan and the whole route opens on the phone</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">03</span><div><h3>Hand it over and move on</h3><p class="muted">Long jobs run in the background and it calls you when they are done. The result is a document you can tick, edit, or play as a short film.</p></div></div><div class="g2"><figure class="wide"><img src="../img/doc.jpg" alt="Day plan document" width="1440" height="810" loading="lazy"><figcaption><b>Result</b>an editable day plan</figcaption></figure><figure class="wide"><img src="../img/film.jpg" alt="Film mode showing bubble tea" width="1440" height="810" loading="lazy"><figcaption><b>Film mode</b>told scene by scene, drawn as it speaks</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">04</span><div><h3>Numbers and history you can see</h3><p class="muted">Trends are drawn on the spot. What you asked, what it watches and what it made become a star map you can turn.</p></div></div><div class="g2"><figure class="wide"><img src="../img/chart.jpg" alt="Weekly temperature chart" width="1440" height="810" loading="lazy"><figcaption><b>Trend</b>a week of temperatures, coldest day marked</figcaption></figure><figure class="wide"><img src="../img/stars-en.jpg" alt="Star map" width="1440" height="810" loading="lazy"><figcaption><b>Star map</b>click a star to open it</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">05</span><div><h3>Your decisions stay yours</h3><p class="muted">Anything irreversible stops and waits. Looks, voice and permissions share one settings space in six pages.</p></div></div><div class="g2"><figure class="wide"><img src="../img/permit-en.jpg" alt="Approval card before deleting screenshots" width="1440" height="810" loading="lazy"><figcaption><b>Approval</b>the action in large type, the exact content below</figcaption></figure><figure class="wide"><img src="../img/looks-en.jpg" alt="Body options in settings" width="1440" height="810" loading="lazy"><figcaption><b>Settings</b>change the body or palette and see it at once</figcaption></figure></div></div></div>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+  <div class="eyebrow">How I worked</div>
+  <h2 id="h-method">I decide what to build and how good it must be; AI builds it</h2>
+  <p>Voice, visuals, system integration and tests were implemented by an AI coding agent. My part was to use it every day, turn friction into requirements, choose between options, and decide when to stop and repair.</p><div class="g2"><div class="card"><h3>Working rules</h3><ul class="plain"><li>Ask me first about privacy, downloads or noticeably more quota</li><li>Show looks as moving samples to choose from, never as descriptions</li><li>When I say something feels off, measure the cause before changing it</li><li>Prove a fix with tests, screenshots and numbers, without asking me to check</li><li>Say plainly what went wrong and for how long</li></ul></div><div class="card"><h3>Calls I made</h3><ul class="plain"><li>Listening, speaking and interrupting come before features</li><li>Permissions follow &quot;can it be undone&quot;, not technical categories</li><li>An answer ends when it can be used</li><li>No small local model; write the phrasings clearly instead</li><li>One full release for stability, with nothing new in it</li></ul></div></div>
+</section>
+
+<section id="next" aria-labelledby="h-next">
+  <div class="eyebrow">What's next</div>
+  <h2 id="h-next">What's next</h2>
+  <ul class="plain"><li>Release the public version, watch a few Mac users install it from scratch, and note where they get stuck</li><li>Measure wake rate in other living rooms and accents to replace the synthetic number</li><li>Log how often it is called and which answers go unused, to find features to remove</li><li>Add a Taiwanese-accented voice that is licensed for sharing</li><li>Assess a mobile entry point, starting with the three things asked most on the move</li></ul><div class="close"><div class="brand"><img src="../img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>Voice assistant</small></span></div><p class="muted">Say its name. It's there.</p><p class="muted">Aron · product owner. Every screen on this page is a real screenshot; the conversations are demos. A personal project, not affiliated with Anthropic, Google, Apple, SpaceX or Marvel. Map data © OpenStreetMap contributors.</p></div>
+</section>
+
+</main>
+</div>
+
+<div class="mtoc" id="mtoc">
+  <div class="mpanel" id="mpanel" role="menu" aria-label="Contents"></div>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Contents">
+    <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bgc" cx="23" cy="23" r="21"/><circle class="pr" id="pr" cx="23" cy="23" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+  </button>
+</div>
+
+<script>
+(() => {   // 目錄：目前章節標一條主色；手機版右下角圓環顯示讀到哪
+  const links = [...document.querySelectorAll("nav.toc a[href^='#']")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const panel = document.getElementById("mpanel"), box = document.getElementById("mtoc"), btn = document.getElementById("mbtn"), pr = document.getElementById("pr");
+  links.forEach((a, i) => {
+    const m = document.createElement("a");
+    m.href = a.getAttribute("href"); m.setAttribute("role", "menuitem");
+    m.innerHTML = a.textContent + "<span>" + String(i + 1).padStart(2, "0") + "</span>";
+    m.addEventListener("click", () => toggle(false));
+    panel.appendChild(m);
+  });
+  const mlinks = [...panel.querySelectorAll("a")];
+  const toggle = (open) => { box.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => toggle(!box.classList.contains("open")));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+  document.addEventListener("click", e => { if (!box.contains(e.target)) toggle(false); });
+  const C = 131.95;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const y = scrollY + innerHeight * 0.3;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    mlinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    pr.setAttribute("stroke-dashoffset", (C * (1 - p)).toFixed(2));
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
+(() => {   // 語言切換：記住選擇（跟 Aron Lab 首頁共用 lab.lang），淡出後換到另一個語言的同一個章節
+  const secs = [...document.querySelectorAll("main section[id]")];
+  document.querySelectorAll("[data-lang-set]").forEach(a => a.addEventListener("click", e => {
+    if (a.getAttribute("aria-current") === "true") { e.preventDefault(); return; }
+    try { localStorage.setItem("lab.lang", a.dataset.langSet); } catch (err) { /* 無痕模式：靠網址的 ?lang= */ }
+    const y = scrollY + innerHeight * 0.3;
+    let id = "";
+    secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
+    const url = a.getAttribute("href") + (id ? "#" + id : "");
+    e.preventDefault();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { location.href = url; return; }
+    document.documentElement.classList.add("leaving");
+    setTimeout(() => { location.href = url; }, 200);
+  }));
+  addEventListener("pageshow", () => document.documentElement.classList.remove("leaving"));
+})();
+</script>
+</body>
+</html>
