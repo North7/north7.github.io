@@ -2,7 +2,7 @@
 // 欄位說明見 README.md。網址可以寫完整網址，或寫相對於 site 的路徑（例如 '#news'、'en/'）。
 // 英文版：每一筆都可以帶 en。字串＝英文標題；物件＝要換成英文的欄位（例如 { tagline, desc }，網址也可以換）。沒寫的就沿用中文。
 window.LAB = {
-  updated: '2026-12-13',
+  updated: '2026-12-27',
   owner: {
     name: 'Aron',
     github: 'https://github.com/North7',
@@ -12,8 +12,8 @@ window.LAB = {
     email: 'songpu717@hotmail.com',
   },
 
-  domains: { crypto: '加密貨幣', stocks: '股市', sport: '運動', health: '健康', work: '職場', family: '家庭' },
-  en: { domains: { crypto: 'Crypto', stocks: 'Stocks', sport: 'Sport', health: 'Health', work: 'Work', family: 'Family' } },
+  domains: { crypto: '加密貨幣', stocks: '股市', sport: '運動', health: '健康', work: '職場', family: '家庭', ai: 'AI 助理' },
+  en: { domains: { crypto: 'Crypto', stocks: 'Stocks', sport: 'Sport', health: 'Health', work: 'Work', family: 'Family', ai: 'AI assistant' } },
 
   products: [
     {
@@ -478,6 +478,55 @@ window.LAB = {
         },
       },
     },
+    {
+      id: 'jarvis', no: '11', name: 'Jarvis', zh: '語音助理',
+      color: '#E0407F', color2: '#46AAFF',
+      domains: ['ai'], kind: 'Mac 語音助理',
+      status: 'local', cadence: '自用',
+      started: '2026-12-23',
+      tagline: '叫一聲名字就開始聽，邊講邊用光把內容畫出來。',
+      desc: '跑在自己 Mac 上的語音助理，大腦是自己的 Claude Code。講解機器時一個零件一個零件拆開、點亮；問幾點出門，連沿路的咖啡一起排好，掃一下路線就到手機；花時間的事丟到背景做，做好了出聲叫你。隨時可以插話，中文、英文都能聊。',
+      facts: ['叫名字就醒，隨時能插話', '27 個可以拆開的立體圖', '不能復原的事一定先問'],
+      en: {
+        zh: 'Voice assistant', kind: 'Mac voice assistant', cadence: 'Personal use', sectionsLabel: 'Chapter', sectionsBase: 'https://aronlab.dev/jarvis/case-study/en/',
+        tagline: 'Say its name and it listens, then draws what it is talking about in light.',
+        desc: 'A voice assistant that runs on my own Mac, with my own Claude Code as its brain. It takes machines apart piece by piece and lights each part as it is named; it works out when to leave, coffee stop included, and hands the route to your phone with one scan; long jobs run in the background and it calls you when they are done. Interrupt it at any time, in Chinese or English.',
+        facts: ['Wakes to its name, yields when you speak', '27 figures you can take apart', 'Always asks before anything irreversible'],
+      },
+      site: null,
+      repo: null,
+      cover: 'assets/covers/jarvis.jpg',
+      logo: '<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#10141d"/><g fill="none" stroke-width="3" stroke-linecap="round"><path d="M32 13a19 19 0 0 0-19 19 19 19 0 0 0 19 19" stroke="#46AAFF"/><path d="M32 13a19 19 0 0 1 19 19 19 19 0 0 1-19 19" stroke="#FF62B0"/></g><g fill="#46AAFF"><circle cx="18.6" cy="18.6" r="4"/><circle cx="13" cy="36" r="3"/><circle cx="24" cy="49.2" r="3.6"/></g><g fill="#FF62B0"><circle cx="45.4" cy="18.6" r="3.2"/><circle cx="50.6" cy="35" r="4"/><circle cx="40" cy="49.2" r="3"/></g></svg>',
+      sectionsLabel: '產品案例章節',
+      sectionsBase: 'https://aronlab.dev/jarvis/case-study/',
+      sections: [
+        { n: '01', t: '機會', u: '#problem', en: 'Opportunity' },
+        { n: '02', t: '使用者', u: '#users', en: 'Users' },
+        { n: '03', t: '產品策略', u: '#strategy', en: 'Strategy' },
+        { n: '04', t: '產品原則', u: '#principles', en: 'Principles' },
+        { n: '05', t: '體驗架構', u: '#architecture', en: 'Experience architecture' },
+        { n: '06', t: '決策紀錄', u: '#decisions', en: 'Decision log' },
+        { n: '07', t: '可靠度標準', u: '#quality', en: 'Reliability bar' },
+        { n: '08', t: '產品畫面', u: '#product', en: 'Product' },
+        { n: '09', t: '工作方式', u: '#method', en: 'How I worked' },
+        { n: '10', t: '下一步', u: '#next', en: "What's next" },
+      ],
+      links: [
+        { t: '產品案例：給 AI 一個聲音和身體，叫一聲就在', u: 'https://aronlab.dev/jarvis/case-study/', type: 'case', en: { t: 'Case study: giving an AI a voice and a body', u: 'https://aronlab.dev/jarvis/case-study/en/' } },
+      ],
+      // 2026-12-27 宣傳影片：真的介面一格一格錄的，對話是示範、等待時間有縮短；配樂、音效用程式合成，人聲是本機語音模型。
+      // 原檔（14 Mbps，219 MB）和重出影片的工具在 ~/jarvis-release/promo/，沒進 git；這裡是網頁用的 1.35 Mbps 版（Cloudflare Pages 單檔上限 25 MB）
+      promo: {
+        date: '2026-12-27',
+        note: '真的介面錄製：叫醒它、拆開猛禽引擎再點火、排一條有咖啡的路線、背景交辦、放映、星圖、批准卡和五種形態。對話為示範，等待時間有縮短。中文字幕附英文，有人聲和配樂（預設靜音，右上角開聲音）。',
+        dir: 'assets/media/jarvis/',
+        video: { src: 'promo.mp4', poster: 'promo-poster.jpg', t: '宣傳影片 · 橫式 125 秒', ar: '16 / 9', sound: true },
+        en: {
+          note: 'Recorded from the real interface: waking it, taking a Raptor engine apart and firing it, a route with a coffee stop, background jobs, film mode, the star map, an approval card and five bodies. The conversation is a scripted demo with waits shortened. Chinese captions with English subtitles, voices and a music track (muted by default; turn sound on at the top right).',
+          video: 'Promo video · landscape, 125 s',
+        },
+      },
+    },
   ],
 
   // 作品集（案例研究）
@@ -607,6 +656,30 @@ window.LAB = {
         ],
       },
     },
+    {
+      id: 'jarvis-case', product: 'jarvis',
+      title: '給 AI 一個聲音和身體，叫一聲就在',
+      sub: 'Jarvis 產品案例',
+      desc: 'AI 已經很會做事，卻還關在聊天框裡。我做了一個跑在自己 Mac 上的語音助理，用八個關鍵取捨處理叫得醒、插得了話、什麼要先問過人，以及什麼時候停下功能、只修穩定度。',
+      meta: [['角色', '產品負責人（定位、體驗、信任邊界與取捨）'], ['階段', '每天自用；公開版已整理，還沒發布'], ['形態', 'Mac 語音助理；中文、英文']],
+      url: 'https://aronlab.dev/jarvis/case-study/',
+      cover: 'assets/covers/jarvis-case.jpg',
+      chapters: [
+        ['機會', '#problem'], ['使用者', '#users'], ['產品策略', '#strategy'], ['產品原則', '#principles'], ['體驗架構', '#architecture'], ['決策紀錄', '#decisions'], ['可靠度標準', '#quality'], ['產品畫面', '#product'], ['工作方式', '#method'], ['下一步', '#next'],
+      ],
+      // 中英雙語：英文版在 en/，案例頁自己依 IP 地區選預設語言（functions/jarvis/case-study/）
+      en: {
+        title: 'Giving an AI a voice and a body',
+        sub: 'Jarvis case study',
+        desc: 'AI can already do the work, but it still lives in a chat box. I built a voice assistant that runs on my own Mac, and used eight key decisions to settle how it wakes, how it yields, what needs a human first, and when to stop adding features and fix stability.',
+        meta: [['Role', 'Product owner (positioning, experience, trust boundaries and trade-offs)'], ['Stage', 'In daily personal use; public version prepared, not released'], ['Form', 'Voice assistant for Mac; Chinese and English']],
+        url: 'https://aronlab.dev/jarvis/case-study/en/',
+        cover: 'assets/covers/jarvis-case-en.jpg',
+        chapters: [
+          ['Opportunity', '#problem'], ['Users', '#users'], ['Strategy', '#strategy'], ['Principles', '#principles'], ['Experience architecture', '#architecture'], ['Decision log', '#decisions'], ['Reliability bar', '#quality'], ['Product', '#product'], ['How I worked', '#method'], ["What's next", '#next'],
+        ],
+      },
+    },
   ],
 
   // 時間軸：每個作品的開工日會自動加入，這裡只放其他里程碑
@@ -635,5 +708,6 @@ window.LAB = {
     { d: '2026-11-24', p: 'peelback', t: '介紹片上線：粒子聚成車、一層一層拆開、四台照真實比例，第一次來自動播放', en: 'Intro film live: particles form the car, it peels apart layer by layer, then all four at true scale; plays on a first visit' },
     { d: '2026-11-25', p: 'peelback', t: '產品案例上線（中英雙語）：策略、六條原則、八個關鍵取捨、真實度標準與實際畫面', en: 'Case study live in Chinese and English: strategy, six principles, eight key decisions, the accuracy bar and real screens' },
     { d: '2026-11-25', p: 'peelback', t: '宣傳影片：86 秒，介紹片加上 iPad 上真的操作四台車，配樂自己合成', en: 'Promo video: 86 seconds, the intro film plus real use of all four vehicles on an iPad, with a self-made score' },
+    { d: '2026-12-27', p: 'jarvis', t: '產品案例（中英雙語）和 125 秒宣傳影片上線', en: 'Case study in Chinese and English, plus a 125-second promo video' },
   ],
 };

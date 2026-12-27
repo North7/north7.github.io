@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://aronlab.dev/jarvis/case-study/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aronlab.dev/jarvis/case-study/">
+<link rel="alternate" hreflang="en" href="https://aronlab.dev/jarvis/case-study/en/">
+<link rel="alternate" hreflang="x-default" href="https://aronlab.dev/jarvis/case-study/">
+<script>
+  // Jarvis 產品案例（產品經理角度），版型和語言規則沿用剝剝看案例；顏色用產品預設的「藍粉」。案例裡不寫具體的人名。
+  if (location.hostname === 'north7.github.io') location.replace('https://aronlab.dev' + location.pathname + location.search + location.hash);
+  else (function () {
+    var h = document.documentElement, q = new URLSearchParams(location.search).get('lang'), s = null;
+    try { s = localStorage.getItem('lab.lang'); } catch (e) {}
+    var g = h.dataset.geo, geo = /^[A-Z]{2}$/.test(g || '') ? (/^(TW|HK|MO|CN)$/.test(g) ? 'zh' : 'en') : null;
+    var l = q === 'en' || q === 'zh' ? q : s === 'en' || s === 'zh' ? s : geo || ([].concat(navigator.languages || navigator.language || []).some(function (x) { return /^zh/i.test(x); }) ? 'zh' : 'en');
+    // 2026-12-19 搜尋引擎（Googlebot 從美國抓）不自動轉英文版，不然中文版會被當成英文版的重複頁；網址或自己選過的語言照轉
+    var bot = /bot|crawl|spider|slurp|inspectiontool/i.test(navigator.userAgent || '');
+    if (l === 'en' && (!bot || q === 'en' || s === 'en')) location.replace('/jarvis/case-study/en/' + location.hash);
+  })();
+</script>
+<meta name="description" content="跑在自己 Mac 上的語音助理：機會、使用者、策略、產品原則、八個關鍵取捨、可靠度標準與實際畫面。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jarvis｜產品案例 · Aron">
+<meta property="og:description" content="跑在自己 Mac 上的語音助理：機會、使用者、策略、產品原則、八個關鍵取捨、可靠度標準與實際畫面。">
+<meta property="og:url" content="https://aronlab.dev/jarvis/case-study/">
+<meta property="og:image" content="https://aronlab.dev/assets/covers/jarvis-case.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/jarvis/case-study/img/icon.png">
+<meta name="theme-color" content="#F3F3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+<title>Jarvis｜產品案例 · Aron</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* 版面：長捲動的產品案例，電腦左邊目錄，手機右下角一顆進度圓環，點了展開目錄 */
+:root {
+  --bg: #F3F3F5; --card: #FCFCFD; --card2: #E9E9EE; --line: #DBDCE3; --fg: #1A1D24; --muted: #5F656F;
+  --accent: #0F68C4; --accent-t: #0F68C4; --accent2: #DC2F6C; --on-accent: #FFFFFF; --soft: rgba(15, 104, 196, .09); --frame: #E9E9EE;
+  --display: "Inter Tight", "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --gut: max(22px, env(safe-area-inset-left, 0px)); --gut-r: max(22px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
+  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1016; --card: #161A22; --card2: #1D222C; --line: #272D38; --fg: #F1F2F6; --muted: #979CA8;
+  --accent: #46AAFF; --accent-t: #46AAFF; --accent2: #FF62B0; --on-accent: #06121F; --soft: rgba(70, 170, 255, .11); --frame: #12151C; color-scheme: dark }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.8 var(--body); margin: 0; padding-left: var(--gut); padding-right: var(--gut-r); }
+@media (min-width: 901px) { body { padding-left: clamp(32px, 4vw, 56px); padding-right: clamp(32px, 4vw, 56px); } }
+a { color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 48px 110px; display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 56px; }
+
+/* 品牌 */
+.brand { display: flex; align-items: center; gap: 10px; font: 700 19px var(--display); letter-spacing: -.01em; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand small { font: 500 12px var(--body); color: var(--muted); letter-spacing: .08em; margin-left: 2px; }
+.mk-ink { fill: var(--fg); }
+.mk-acc { fill: var(--accent); }
+
+/* 目錄 */
+nav.toc { position: sticky; top: calc(28px + env(safe-area-inset-top, 0px)); align-self: start; display: flex; flex-direction: column; gap: 2px; font: 500 13.5px/1.4 var(--body); }
+.who { font: 500 12px var(--mono); letter-spacing: .06em; color: var(--muted); margin: 6px 0 18px; text-decoration: none; }
+.who:hover { color: var(--fg); }
+nav.toc a { color: var(--muted); text-decoration: none; padding: 5px 0 5px 13px; border-left: 2px solid var(--line); }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--fg); outline: none; }
+nav.toc a.on { color: var(--fg); border-left-color: var(--accent); }
+nav.toc a.who { border-left: 0; padding: 0; }
+
+main { min-width: 0; display: flex; flex-direction: column; gap: 96px; }
+section { display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 28px; }
+.eyebrow { display: flex; align-items: center; gap: 10px; font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 12px; height: 7px; background: var(--accent); clip-path: polygon(0 50%, 50% 0, 100% 50%, 50% 100%); }
+h1 { font: 900 clamp(34px, 5.4vw, 58px)/1.16 var(--body); letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 em, h2 em { font-style: normal; color: var(--accent-t); }
+.nb { display: inline-block; }   /* 標題按詞組換行，不在詞中間斷開 */
+h2 { font: 900 clamp(25px, 3.3vw, 34px)/1.3 var(--body); margin: 0; text-wrap: balance; }
+h3 { font: 700 17px/1.5 var(--body); margin: 0; }
+p { margin: 0; max-width: 66ch; }
+.lede { font-size: 18px; line-height: 1.85; color: var(--muted); max-width: 58ch; }
+.muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+ul.plain { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 7px; }
+ul.plain li::marker { color: var(--accent); }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+q { quotes: "「" "」"; }
+
+/* 開頭 */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 44px; align-items: center; }
+.hero .txt { display: flex; flex-direction: column; gap: 24px; }
+.hv { justify-self: end; width: min(100%, 300px); display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; padding-top: 20px; border-top: 1px solid var(--line); margin: 0; }
+.meta dt { font: 600 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+.meta dd { margin: 0; font-weight: 500; font-size: 15px; line-height: 1.6; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 14px/1 var(--body); padding: 13px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
+.btn.pri { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 2px; }
+
+/* 關鍵數字 */
+.nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.nums li { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.nums b { font: 700 clamp(28px, 3.3vw, 38px)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nums b small { font: 700 15px var(--body); margin-left: 3px; letter-spacing: 0; }
+.nums li:first-child b { color: var(--accent-t); }
+.nums span { font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+/* 三段路線 */
+.road { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.stage { padding: 20px 22px 6px 0; display: flex; flex-direction: column; gap: 10px; position: relative; min-width: 0; }
+.stage + .stage { padding-left: 22px; border-left: 1px solid var(--line); }
+.stage::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: transparent; }
+.stage.now::before { background: var(--accent); right: 22px; }
+.stage .k { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font: 600 12px/1 var(--mono); letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
+.pill { font: 700 11.5px/1 var(--body); letter-spacing: 0; padding: 5px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; text-transform: none; }
+.stage.now .pill { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.stage h3 { font-size: 19px; }
+.stage dl { margin: 0; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 6px 10px; font-size: 14.5px; line-height: 1.7; }
+.stage dt { color: var(--muted); font-size: 13px; line-height: 1.95; }
+.stage dd { margin: 0; }
+
+/* 產品原則 */
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.rule { display: flex; flex-direction: column; gap: 6px; padding: 20px 0; border-top: 1px solid var(--line); }
+.rule h3 { font-size: 18px; display: flex; gap: 10px; align-items: baseline; }
+.rule h3 span { font: 600 12px var(--mono); color: var(--accent-t); letter-spacing: .1em; }
+.rule p { color: var(--muted); font-size: 15px; }
+
+/* 體驗架構：一條流程，第四站分成兩條路 */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.st { position: relative; padding: 16px 18px 16px 0; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.st::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); }
+.st::after { content: ""; position: absolute; top: -4px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); }
+.st.key::after { background: var(--accent); border-color: var(--accent); }
+.st .n { font: 600 11.5px var(--mono); letter-spacing: .12em; color: var(--muted); margin-top: 8px; }
+.st b { font: 700 15.5px/1.4 var(--body); }
+.st small { font-size: 13px; line-height: 1.6; color: var(--muted); }
+.st .fork { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.st .fork div { padding-left: 12px; border-left: 2px solid var(--accent); display: flex; flex-direction: column; gap: 2px; }
+.st .fork div b { font-size: 15px; }
+
+/* 四台車的層：每一格就是產品裡層數列的一格 */
+.layers { display: flex; flex-direction: column; }
+.ly { display: grid; grid-template-columns: 170px minmax(0, 1fr) 200px; gap: 18px; padding: 15px 0; border-top: 1px solid var(--line); align-items: baseline; }
+.ly:last-child { border-bottom: 1px solid var(--line); }
+.ly .lab { font: 700 15px var(--body); }
+.ly .lab span { display: block; font: 500 12px var(--mono); letter-spacing: .08em; color: var(--muted); margin-top: 2px; }
+.ly .act { font-size: 13.5px; color: var(--muted); line-height: 1.6; }
+.ly .act b { color: var(--fg); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 500 13px/1 var(--body); padding: 7px 11px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); }
+.chip i { font: 600 10.5px var(--mono); font-style: normal; color: var(--muted); }
+.chips .arr { color: var(--muted); font-size: 12px; }
+
+/* 決策紀錄 */
+.decs { display: flex; flex-direction: column; gap: 12px; }
+.dec { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 22px; }
+.dec .when { font: 600 12px/1.5 var(--mono); color: var(--accent-t); letter-spacing: .12em; }
+.dec .when h3 { font: 700 17.5px/1.45 var(--body); color: var(--fg); letter-spacing: 0; margin-top: 8px; }
+.dec dl { margin: 0; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 9px 14px; }
+.dec dt { font: 500 12.5px/1.95 var(--body); color: var(--muted); }
+.dec dd { margin: 0; }
+.dec dd.out { font-weight: 500; }
+.dec dd.out::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.dec .chip { font-size: 12.5px; padding: 6px 10px; margin: 0 2px 5px 0; }
+.dec .chip.pick { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.dirs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 4px; }
+.dirs figure img { border-radius: 10px; }
+.dirs figcaption { font-size: 12.5px; }
+
+/* 品質標準 */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.steps li { counter-increment: s; padding: 16px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 600 12px var(--mono); letter-spacing: .12em; color: var(--accent-t); }
+.steps b { font-size: 16px; }
+.steps span { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.lesson { background: var(--soft); border-radius: 16px; padding: 18px 22px; display: flex; gap: 14px; align-items: flex-start; }
+.lesson b { flex: none; font: 600 12px/1.9 var(--mono); letter-spacing: .12em; color: var(--accent-t); }
+.lesson p { font-size: 15px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 16px; border: 1px solid var(--line); background: var(--frame); }
+figcaption { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+figcaption b { color: var(--fg); margin-right: 6px; }
+.tbl { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 6px 24px; }
+table { border-collapse: collapse; width: 100%; min-width: 660px; font-size: 15px; }
+th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.65; }
+tr:last-child td { border-bottom: 0; }
+th { font: 600 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+td:first-child { font-weight: 700; white-space: nowrap; }
+td.guess { color: var(--muted); font-size: 14px; }
+td.res { font: 700 15px/1.5 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.res s { color: var(--muted); font-weight: 500; text-decoration-thickness: 1px; margin-right: 6px; }
+td.res em { font-style: normal; color: var(--accent-t); }
+td.res.no { color: var(--muted); font-family: var(--body); font-weight: 500; white-space: normal; }
+
+/* 產品畫面 */
+.tour { display: flex; flex-direction: column; gap: 56px; }
+.tg { display: flex; flex-direction: column; gap: 18px; }
+.tgh { display: flex; gap: 14px; align-items: flex-start; }
+.tgh p { font-size: 14.5px; margin-top: 4px; }
+.tn { flex: none; font: 600 12.5px/1 var(--mono); color: var(--on-accent); background: var(--accent); border-radius: 8px; padding: 6px 7px; margin-top: 2px; }
+.phones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.phones.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+.ph .fr { border: 1px solid var(--line); border-radius: 26px; overflow: hidden; background: var(--frame); aspect-ratio: 390 / 844; }
+.ph .fr img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+.wide img { border-radius: 18px; }
+
+.close { border-top: 1px solid var(--line); padding-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+
+/* 手機目錄：右下角一顆進度圓環，點了從邊緣長出目錄 */
+.mtoc { display: none; }
+@media (max-width: 900px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 24px 88px; }
+  nav.toc { display: none; }
+  .mtop { display: flex; flex-direction: column; gap: 2px; margin-bottom: 28px; }
+  main { gap: 68px; }
+  .hero, .g2, .g3, .rules { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 28px; }
+  .hv { justify-self: center; width: min(100%, 280px); }
+  .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nums li:first-child { grid-column: 1 / -1; }
+  .road { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  .stage, .stage + .stage { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .stage.now::before { right: 0; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .st { padding: 0 0 18px 26px; }
+  .st::before { top: 0; bottom: 0; left: 4px; right: auto; width: 1px; height: auto; }
+  .st::after { top: 6px; }
+  .st .n { margin-top: 0; }
+  .ly { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .dec { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 20px; }
+  .dec dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .dec dd + dt { margin-top: 10px; }
+  .dec dt { line-height: 1.6; }
+  .dirs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; padding-bottom: 6px; }
+  .dirs figure { flex: none; width: 78%; scroll-snap-align: start; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .tbl { padding: 6px 20px; }
+  /* 手機上表格不橫向捲：每一列變成直排，欄名寫在格子前面 */
+  table.stk { min-width: 0; }
+  table.stk thead { display: none; }
+  table.stk tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  table.stk tr:last-child { border-bottom: 0; }
+  table.stk td { display: block; border: 0; padding: 2px 0; white-space: normal; }
+  table.stk td::before { display: block; font: 600 10.5px/1.4 var(--mono); letter-spacing: .14em; color: var(--muted); margin-top: 6px; }
+  table.stk td:first-child { font-size: 16px; }
+  .src td:nth-child(2)::before { content: "照什麼資料"; }
+  .src td:nth-child(3)::before { content: "還是推的"; }
+  .perf td:nth-child(2) { color: var(--muted); font-size: 14px; }
+  .perf td.res { margin-top: 4px; }
+  .phones, .phones.three { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; max-width: none; }
+  .phones > .ph { flex: none; width: min(64vw, 250px); scroll-snap-align: start; }
+  .mtoc { display: block; position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; }
+}
+@media (min-width: 901px) { .mtop { display: none; } }
+.mbtn { width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: grid; place-items: center; cursor: pointer; padding: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(20, 21, 19, .08), 0 10px 26px -12px rgba(20, 21, 19, .35); position: relative; }
+.mbtn svg.ring { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); }
+.mbtn svg.ring circle { fill: none; stroke-width: 2.5; }
+.mbtn .bgc { stroke: var(--line); }
+.mbtn .pr { stroke: var(--accent); stroke-linecap: round; }
+.mbtn .ic { width: 18px; height: 18px; }
+.mbtn:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 3px; }
+.mpanel { position: absolute; right: 0; bottom: 62px; width: min(78vw, 280px); background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 10px;
+  box-shadow: 0 2px 4px rgba(20, 21, 19, .08), 0 24px 48px -18px rgba(20, 21, 19, .4); display: flex; flex-direction: column;
+  transform-origin: 100% 100%; transform: scale(.6); opacity: 0; pointer-events: none; }
+.mtoc.open .mpanel { transform: none; opacity: 1; pointer-events: auto; }
+.mpanel a { text-decoration: none; padding: 10px 12px; border-radius: 12px; font: 500 15px/1.3 var(--body); color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.mpanel a span { font: 500 11.5px var(--mono); letter-spacing: .08em; opacity: .8; }
+.mpanel a.on { color: var(--fg); background: var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  nav.toc a { transition: color .15s, border-color .2s; }
+  .mpanel { transition: transform .42s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
+  .mbtn { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+  .mbtn:active { transform: scale(.9); }
+  .btn { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+  .btn:active { transform: scale(.95); }
+}
+
+/* 語言切換：中／EN 一對膠囊，現在的那個墨色底；電腦放在目錄上方，手機放在品牌右邊 */
+.langseg { display: inline-flex; align-self: flex-start; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); margin-bottom: 18px; }
+.langseg a, nav.toc .langseg a { border: 0; padding: 5px 11px; border-radius: 99px; font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); text-decoration: none; }
+.langseg a[aria-current="true"], nav.toc .langseg a[aria-current="true"] { background: var(--fg); color: var(--bg); }
+.langseg a:focus-visible { outline: 2px solid var(--accent-t); outline-offset: 2px; }
+.mrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mrow .langseg { margin-bottom: 0; }
+html.leaving main, html.leaving nav.toc { opacity: 0; transform: translateY(6px); }
+@media (prefers-reduced-motion: no-preference) {
+  main, nav.toc { transition: opacity .22s ease, transform .22s ease; }
+  .langseg a { transition: background .25s, color .25s; }
+}
+
+/* Jarvis 自己的部分：畫面是橫的 16:9；品牌用產品圖示；第二個顏色只用在開頭那條線 */
+.brand img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
+.eyebrow::before { width: 10px; height: 10px; border-radius: 50%; background: none; border: 2px solid var(--accent); border-right-color: var(--accent2); border-bottom-color: var(--accent2); clip-path: none; }
+.hero.wideh { display: flex; flex-direction: column; align-items: stretch; gap: 34px; }
+.hero.wideh .txt { max-width: 860px; }
+.hero.wideh video, .hero.wideh img { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border-radius: 18px; border: 1px solid var(--line); background: #0d1016; }
+.chip { display: inline-block; }
+.dirs { align-items: start; }
+@media (max-width: 900px) { .src td:nth-child(2)::before { content: "去哪裡" !important; } .src td:nth-child(3)::before { content: "預設" !important; } }
+@media (min-width: 901px) { .dirs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="目錄">
+  <div class="brand"><img src="img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>語音助理</small></span></div>
+  <a class="who" href="/#w-jarvis">← Aron Lab</a>
+  <div class="langseg" role="group" aria-label="語言 Language"><a href="/jarvis/case-study/?lang=zh" data-lang-set="zh" lang="zh-Hant" aria-current="true">中</a><a href="/jarvis/case-study/en/?lang=en" data-lang-set="en" lang="en">EN</a></div>
+  <a href="#problem">機會</a><a href="#users">使用者</a><a href="#strategy">產品策略</a><a href="#principles">產品原則</a><a href="#architecture">體驗架構</a><a href="#decisions">決策紀錄</a><a href="#quality">可靠度標準</a><a href="#product">產品畫面</a><a href="#method">工作方式</a><a href="#next">下一步</a>
+</nav>
+<main>
+<div class="mtop"><div class="mrow"><div class="brand"><img src="img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>語音助理</small></span></div><div class="langseg" role="group" aria-label="語言 Language"><a href="/jarvis/case-study/?lang=zh" data-lang-set="zh" lang="zh-Hant" aria-current="true">中</a><a href="/jarvis/case-study/en/?lang=en" data-lang-set="en" lang="en">EN</a></div></div><a class="who" href="/#w-jarvis" style="margin-bottom:0">← Aron Lab</a></div>
+<section class="hero wideh" aria-labelledby="t">
+  <div class="txt"><div class="eyebrow">Case study · Jarvis</div>
+    <h1 id="t"><span class="nb">給 AI 一個</span><span class="nb"><em>聲音和身體</em>，</span><span class="nb">叫一聲就在</span></h1>
+    <p class="lede">Jarvis 是跑在自己 Mac 上的語音助理。叫一聲名字就開始聽，邊講邊用光把內容畫出來；查資料、排行程、算幾點出門，花時間的事丟到背景做。大腦是使用者自己的 Claude Code，中文、英文都能聊。</p>
+    <dl class="meta"><div><dt>角色</dt><dd>產品負責人：定位、體驗、信任邊界、每一個取捨</dd></div><div><dt>階段</dt><dd>自己每天在用；公開版已整理好，還沒發布</dd></div><div><dt>團隊</dt><dd>我＋AI 編碼代理（Claude Code）</dd></div><div><dt>形態</dt><dd>Mac 語音助理；中文、英文</dd></div></dl></div>
+  <figure><video controls playsinline preload="none" poster="/assets/media/jarvis/promo-poster.jpg" src="/assets/media/jarvis/promo.mp4" width="1920" height="1080"></video><figcaption>宣傳影片，2 分 5 秒，有聲音。真實介面錄製，對話為示範，等待時間有縮短。</figcaption></figure>
+</section>
+<ul class="nums" aria-label="關鍵數字"><li><b>31<small>/32 次</small></b><span>客廳開著電視時叫得醒；另外 200 秒只有電視聲，沒有被誤叫醒（合成場景量測）</span></li><li><b>27<small>個模型</small></b><span>可以拆開、點亮、啟動的立體圖，從猛禽引擎到珍珠奶茶</span></li><li><b>29<small>種情況</small></b><span>改版前要對著真的頁面重演：插話、停頓、斷線、雜音</span></li><li><b>5<small>種形態</small></b><span>配六種顏色，深淺兩版，聽和說都用同一個身體</span></li><li><b>0<small>額度</small></b><span>開 App、音量、倒數、提醒、天氣這些，聽懂就在本機做完</span></li></ul>
+
+<section id="problem" aria-labelledby="h-problem">
+  <div class="eyebrow">Opportunity</div>
+  <h2 id="h-problem">AI 已經很會做事，卻還<em>關在聊天框裡</em></h2>
+  <p>模型查得了資料、讀得懂檔案、操作得了電腦，但每次都要先走到電腦前、打開視窗、把話打成字。做菜、收東西、準備出門的時候，手上沒空，最需要幫忙，反而叫不到。</p><div class="g3"><div class="card"><h3>現在的做法</h3><ul class="plain"><li>聊天視窗：能力強，要坐下來打字</li><li>智慧音箱：叫得到，複雜一點的事接不住</li><li>語音聊天：講話很順，講完沒有東西留下來</li></ul></div><div class="card"><h3>使用者真正想要的</h3><ul class="plain"><li><b>叫得到</b>：人在哪裡都能開口，不用先找視窗</li><li><b>做到底</b>：給一條能直接出發的路線，光報一段文字還不夠</li><li><b>看得懂</b>：聽不清楚的數字、構造、路線，畫出來</li></ul></div><div class="card"><h3>為什麼是現在</h3><ul class="plain"><li>Claude Code 把上網、讀檔、執行指令包成現成的大腦</li><li>Apple 晶片跑得動夠自然的語音模型和名字喚醒</li><li>AI 編碼代理讓一個人撐得起語音、3D 和系統整合</li></ul></div></div>
+</section>
+
+<section id="users" aria-labelledby="h-users">
+  <div class="eyebrow">Users</div>
+  <h2 id="h-users">第一個使用者是我自己，場景是<em>手上沒空</em>的時候</h2>
+  <p>這個產品從自己每天的需要長出來。好處是問題都很真，限制是樣本只有一戶人家。下面三種場合決定了大部分的取捨。</p><div class="g3"><div class="card"><h3>坐在電腦前做事</h3><p class="muted">正在寫東西，想查一件事又不想換視窗。要的是一兩句講完，畫面不要蓋住手上的工作。</p></div><div class="card"><h3>在同一個空間走動</h3><p class="muted">電視開著、旁邊有人說話。要叫得醒，又不能被電視叫醒；講到一半想改，直接插話。</p></div><div class="card"><h3>準備出門</h3><p class="muted">幾點要到、中間想買杯咖啡、導航在手機上。答案要能直接帶走，不用再自己拼路線。</p></div></div>
+</section>
+
+<section id="strategy" aria-labelledby="h-strategy">
+  <div class="eyebrow">Strategy</div>
+  <h2 id="h-strategy"><span class="nb">先讓自己<em>每天會叫它</em>，</span><span class="nb">再談別人</span></h2>
+  <p>語音助理最常見的結局是新鮮三天就不叫了。所以第一段只看一件事：一天下來，我還願不願意開口。做法是把聽、說、打斷這三件基本功做穩，再往上加能力。</p><div class="road"><div class="stage now"><div class="k">01 · 現在 <span class="pill">每天在用</span></div><h3>一個人用得順</h3><dl><dt>問題</dt><dd>叫得醒、插得了話、答得完整，每天還會想叫它嗎？</dd><dt>做法</dt><dd>先修基本功，再加路線、背景交辦、放映、星圖</dd><dt>產出</dt><dd>一套跑在本機的助理，加上會重演 29 種對話的測試</dd></dl></div><div class="stage"><div class="k">02 · 下一步 <span class="pill">已整理，未發布</span></div><h3>別人的 Mac 裝得起來</h3><dl><dt>問題</dt><dd>換一台電腦、換一個口音，還叫得醒嗎？</dd><dt>做法</dt><dd>把個人資料拿掉，做一鍵安裝，分精簡、建議、完整三種</dd><dt>產出</dt><dd>安裝成功率，和第一天之後還會不會打開</dd></dl></div><div class="stage"><div class="k">03 · 之後 <span class="pill">方向</span></div><h3>離開電腦也在</h3><dl><dt>問題</dt><dd>在車上、在外面，叫得到同一個它嗎？</dd><dt>做法</dt><dd>先從帶得走的成果開始：路線、清單、文件送到手機</dd><dt>產出</dt><dd>哪些事在路上問，值不值得做一個手機上的入口</dd></dl></div></div>
+</section>
+
+<section id="principles" aria-labelledby="h-principles">
+  <div class="eyebrow">Principles</div>
+  <h2 id="h-principles"><span class="nb">六條規則，</span><span class="nb">所有取捨都回頭</span><span class="nb">對照它們</span></h2>
+  <div class="rules"><div class="rule"><h3><span>01</span>開口就能用</h3><p>名字後面可以直接接要做的事，不用等它回應。說中文回中文，說英文回英文。</p></div><div class="rule"><h3><span>02</span>隨時可以打斷</h3><p>它說話時你一開口，聲音馬上讓開。咳嗽、「嗯」不算，它會接著講。</p></div><div class="rule"><h3><span>03</span>答到能直接用</h3><p>問路線就給排好的整條路線，問整理就給一份能改、能存的文件。</p></div><div class="rule"><h3><span>04</span>看一下不用問，動到東西才問</h3><p>讀網頁、查地圖直接做；刪除、寄出、上傳、花錢這類，一定要在畫面上親手按。</p></div><div class="rule"><h3><span>05</span>資料去哪裡，先講清楚</h3><p>需要送出去的資料寫明送給誰。車程、回想、操作電腦預設都關著。</p></div><div class="rule"><h3><span>06</span>沒做好就說沒做好</h3><p>斷網、額度用完、聽不清楚，直接講原因和下一步。安靜地沒反應，是最傷信任的錯誤。</p></div></div>
+</section>
+
+<section id="architecture" aria-labelledby="h-architecture">
+  <div class="eyebrow">Experience architecture</div>
+  <h2 id="h-architecture">從叫一聲，到<em>拿到能用的東西</em></h2>
+  <p>每一次對話都走同一條路。差別在第三站：簡單的事在本機直接做完，要想的交給 Claude，要花時間的放到背景。</p><div class="flow" role="img" aria-label="流程：叫醒、聽、分成三條路處理、邊講邊畫、交出成果、回去待命"><div class="st"><span class="n">01</span><b>叫醒</b><small>這台 Mac 自己聽名字，對兩次才算</small></div><div class="st"><span class="n">02</span><b>聽</b><small>停頓時判斷話講完了沒，沒講完就等</small></div><div class="st key"><span class="n">03</span><b>分路</b><small>先看這件事要不要動用大腦</small></div><div class="st key"><span class="n">04</span><b>三條路</b><div class="fork"><div><b>直接做</b><small>音量、倒數、提醒、天氣</small></div><div><b>想一下</b><small>查資料、看畫面、排路線</small></div><div><b>背景做</b><small>整理、規劃、盯著變化</small></div></div></div><div class="st"><span class="n">05</span><b>邊講邊畫</b><small>講到哪個零件，哪個就亮</small></div><div class="st"><span class="n">06</span><b>交出成果</b><small>路線、文件、短片、一顆星</small></div></div>
+</section>
+
+<section id="decisions" aria-labelledby="h-decisions">
+  <div class="eyebrow">Decision log</div>
+  <h2 id="h-decisions">八個關鍵取捨</h2>
+  <div class="decs"><article class="dec"><div class="when">決策 01<h3>怎樣才算在叫它</h3></div><dl><dt>情境</dt><dd>名字喚醒有兩種錯：叫了不理，和沒叫卻自己醒。家裡有電視、有人聊天，兩種都碰過。</dd><dt>選項</dt><dd><span class="chip">調低門檻，寧可多醒</span> <span class="chip">調高門檻，寧可漏掉</span> <span class="chip pick">聽兩次，對得上才醒</span></dd><dt>決定</dt><dd>第一次聽到像名字的聲音，把提示拿掉再聽一次，兩次一致才醒。旁邊吵的時候，改看誰突然比背景大聲，就從那裡重新聽。另外做一個「叫不醒？試一次」，直接說出卡在麥克風、音量還是聽錯字。</dd><dt>結果</dt><dd class="out">合成的客廳場景叫 32 次醒 31 次，200 秒純電視聲沒有誤醒。這組場景變成固定測試，之後改壞會被擋下來。</dd></dl></article>
+<article class="dec"><div class="when">決策 02<h3>它說話時怎麼插話</h3></div><dl><dt>情境</dt><dd>早期很難用聲音打斷它；調靈敏之後，咳一聲又把查到一半的事整個取消，問的東西沒有下文。</dd><dt>決定</dt><dd>把「安靜」和「停止」拆成兩件事。你一開口，它先讓開聲音；噓一聲只是要它小聲，事情照做、結果留在畫面上；說「停」才真的停手，而且會寫明做到哪裡、可以接著做。</dd><dt>取捨</dt><dd>規則多了一層，要靠畫面上的一行字說明現在是哪一種。</dd><dt>結果</dt><dd class="out">插話變成平常的說話方式，不會再因為一聲咳嗽丟掉答案。</dd></dl></article>
+<article class="dec"><div class="when">決策 03<h3>哪些事要先問過我</h3></div><dl><dt>情境</dt><dd>一開始每個動作都跳授權卡。查個地圖要按三次，按到後來根本沒在看，等於沒有保護。</dd><dt>選項</dt><dd><span class="chip">每次都問</span> <span class="chip">全部放行</span> <span class="chip pick">照能不能復原來分</span></dd><dt>決定</dt><dd>只是看一下的動作直接做；會改東西、送東西出去的才問，而且要在畫面上按，用聲音不算。錯過的請求收在一個盾牌圖示裡，回頭可以補按，只放行那一個動作、一次。</dd><dt>結果</dt><dd class="out">留下來的卡片都值得看一眼。大字寫要做的事，下面附實際的內容。</dd></dl></article>
+<article class="dec"><div class="when">決策 04<h3>它的身體長什麼樣子</h3></div><dl><dt>情境</dt><dd>第一版是常見的科幻介面：圓環、刻度、掃描線。看起來很忙，也很舊。</dd><dt>選項</dt><dd>同一套聲音反應，做成幾種完全不同的身體並排比：<div class="dirs"><figure><img src="img/f5.jpg" alt="事件視界" loading="lazy" width="960" height="540"><figcaption>事件視界</figcaption></figure><figure><img src="img/f7.jpg" alt="巨環" loading="lazy" width="960" height="540"><figcaption>巨環</figcaption></figure><figure><img src="img/f6.jpg" alt="絲綢" loading="lazy" width="960" height="540"><figcaption>絲綢</figcaption></figure></div></dd><dt>決定</dt><dd>拿掉儀表板的裝飾，留下五種電影感的形態，預設用神經網：平常是一張網，聽到重音就有訊號沿著線傳出去，想事情時收成三層球殼。介面的字和按鈕沒人動時退掉，畫面留給它。</dd><dt>結果</dt><dd class="out">聽、想、說、做完、沒做成，不看字也分得出來。</dd></dl></article>
+<article class="dec"><div class="when">決策 05<h3>圖要畫成什麼樣子</h3></div><dl><dt>情境</dt><dd>講到東西時用粒子排出圖案。先是像表情符號，換成真照片之後更細，卻更像舊照片灑了一把沙。</dd><dt>選項</dt><dd><div class="dirs two"><figure><img src="img/dots.jpg" alt="粒子排圖案" loading="lazy" width="960" height="540"><figcaption>粒子排圖案</figcaption></figure><figure><img src="img/holo.jpg" alt="全息線框" loading="lazy" width="960" height="540"><figcaption>全息線框</figcaption></figure></div></dd><dt>決定</dt><dd>改畫構造：機器是工程線，動物、建築、食物看得到裡面，天氣、走勢、路線也用同一套線條。有零件的可以拆開，講到哪個零件，哪個就亮。</dd><dt>取捨</dt><dd>每個模型都要整理零件表，所以只內建 27 個；其他東西描出輪廓，誠實地少一點細節。</dd><dt>結果</dt><dd class="out">圖從裝飾變成解說的一部分，聽不懂的名詞，看哪裡亮就知道。</dd></dl></article>
+<article class="dec"><div class="when">決策 06<h3>答案要給到哪一步</h3></div><dl><dt>情境</dt><dd>問「三點要到，中間買杯咖啡」，它回了一段文字：先走哪條路、大概多久。內容都對，但我還是得自己打開地圖重排一次。</dd><dt>決定</dt><dd>把完成的定義往後推到「可以出門了」：沿路挑繞最少的店，連停留時間往回推幾點出發，整條路線畫在真的街道上，掃一下就到手機。</dd><dt>取捨</dt><dd>要用到位置和行程地點，會送到 Apple 地圖，所以預設關著，第一次用到才問要不要開。</dd><dt>結果</dt><dd class="out">同一條規則套到其他地方：查到的地點要給得出地圖，整理好的資料要能改、能存。</dd></dl></article>
+<article class="dec"><div class="when">決策 07<h3>簡單的事要不要動用大模型</h3></div><dl><dt>情境</dt><dd>調個音量也要等大模型想幾秒，還吃額度。</dd><dt>選項</dt><dd><span class="chip">全部交給 Claude</span> <span class="chip">在本機放一個小模型</span> <span class="chip pick">聽懂句型就直接做</span></dd><dt>決定</dt><dd>常用的指令寫成明確的句型，聽懂就在本機做完，做了什麼再告訴 Claude，下一句接得上。聽不懂的一律往上交，不硬猜。小模型沒有採用：占記憶體，又常常似懂非懂。</dd><dt>結果</dt><dd class="out">開 App、倒數、提醒、天氣、匯率、行程這些不花額度；七天內的天氣從約 12 秒變成約 1 秒。</dd></dl></article>
+<article class="dec"><div class="when">決策 08<h3>什麼時候停下來不加功能</h3></div><dl><dt>情境</dt><dd>能力越加越多，聽寫斷掉、中文被當成英文這類小毛病也跟著變多。單獨看每個都不大，合起來就是「不太想叫它」。</dd><dt>決定</dt><dd>停掉新功能，做一整版只修穩定度。先把真實發生過的狀況寫成 29 段劇本，餵聲音給真的頁面重演；再故意弄壞大腦、模型、網路，看它會不會自己好。</dd><dt>結果</dt><dd class="out">拿同一套劇本回頭測前一版，18 項有 14 項不過。修完全部通過，之後每次改版都要先過這一關。</dd></dl></article></div>
+</section>
+
+<section id="quality" aria-labelledby="h-quality">
+  <div class="eyebrow">Reliability &amp; trust</div>
+  <h2 id="h-quality"><span class="nb">放在家裡一直聽的東西，</span><span class="nb">要<em>說得清楚、壞得起</em></span></h2>
+  <p>語音助理的信任由兩件事組成：資料去了哪裡，以及壞掉的時候會怎樣。兩件都列成表，寫進產品的說明。</p><div class="tbl"><table class="stk src"><thead><tr><th>資料</th><th>去哪裡</th><th>預設</th></tr></thead><tbody><tr><td>聽名字</td><td>留在這台 Mac</td><td class="guess">開，可以關</td></tr><tr><td>對話的聲音</td><td>Google 聽寫；可以改成這台 Mac</td><td class="guess">Google</td></tr><tr><td>問題、螢幕和鏡頭的截圖</td><td>使用者自己的 Claude 帳號</td><td class="guess">開口要求才送</td></tr><tr><td>位置、行程地點</td><td>Apple 地圖，用來算車程</td><td class="guess">關</td></tr><tr><td>聊過的內容（回想）</td><td>存在這台 Mac，問到時才把那幾句送出去</td><td class="guess">關</td></tr><tr><td>操作電腦</td><td>看得到的那個 App 視窗送到 Claude 帳號；密碼、付款頁面不碰</td><td class="guess">關</td></tr></tbody></table></div><ol class="steps"><li><b>重演真的對話</b><span>看不見的瀏覽器開真的頁面，餵聲音演 29 種情況</span></li><li><b>故意弄壞</b><span>大腦斷線、模型卡住、麥克風拔掉，看幾秒內自己回來</span></li><li><b>吵的時候量</b><span>電視聲、背景人聲、音量大小，叫得醒也不能亂醒</span></li><li><b>量出來才改</b><span>門檻不靠感覺，中文、英文、雜音各量過再定</span></li><li><b>看錯誤訊息</b><span>每種失敗都要講得出原因和下一步</span></li><li><b>在自己家用</b><span>測試過了再裝，隔天繼續聽哪裡不順</span></li></ol><div class="lesson"><b>教訓</b><p>有一陣子待命時怎麼叫都不醒，原因是前面加「自動分辨中英文」時改壞的，隔了好幾版才發現。功能測試都通過，只是沒有一項測「從安靜開始叫一聲」。從那之後，最常做的動作先寫測試，再加新東西。</p></div><div class="tbl"><table class="stk perf"><thead><tr><th>項目</th><th>做法</th><th>結果</th></tr></thead><tbody><tr><td>送出一句話到聽見第一個字</td><td>提早把大腦開好，拿掉聲音開頭的空白</td><td class="res"><s>3.1 秒</s><em>2.0 秒</em></td></tr><tr><td>打開到聲音準備好</td><td>只先準備會用到的，重複的計算存起來</td><td class="res"><s>13.2 秒</s><em>4.9 秒</em></td></tr><tr><td>聲音程式的記憶體</td><td>模型壓縮，用到才讀</td><td class="res"><s>約 9 GB</s><em>2.7 GB</em></td></tr><tr><td>聽寫模型的記憶體</td><td>壓到 8 位元，48 句比過準確度一樣</td><td class="res"><s>1.9 GB</s><em>1.25 GB</em></td></tr><tr><td>第一個字的代價</td><td>為了不在句子中間斷掉，後來又多存 0.2 到 0.3 秒才開口</td><td class="res no">比 2.0 秒慢一點，換到不斷音</td></tr><tr><td>還沒驗證的</td><td>只在一台 M4 MacBook Air 上長期用過；喚醒率是合成場景量的；還沒有外部使用者</td><td class="res no">照實列出</td></tr></tbody></table></div>
+</section>
+
+<section id="product" aria-labelledby="h-product">
+  <div class="eyebrow">Product</div>
+  <h2 id="h-product">做出來的產品</h2>
+  <p class="lede">以下都是產品的實際畫面。</p><div class="tour"><div class="tg"><div class="tgh"><span class="tn">01</span><div><h3>講到哪裡，亮到哪裡</h3><p class="muted">講解機器時，畫面同步拆開。提到的零件會亮起來，旁邊附一行說明；也可以自己點、自己轉。</p></div></div><div class="g2"><figure class="wide"><img src="img/raptor.jpg" alt="猛禽引擎拆開的線框圖" width="1440" height="810" loading="lazy"><figcaption><b>拆開</b>猛禽引擎的零件和名稱</figcaption></figure><figure class="wide"><img src="img/fire.jpg" alt="猛禽引擎點火" width="1440" height="810" loading="lazy"><figcaption><b>點火</b>插一句話，馬上照做</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">02</span><div><h3>幾點出門，連咖啡都排好</h3><p class="muted">路線畫在真的街道和建築上，標出出發、買咖啡、抵達的時間。</p></div></div><div class="g2"><figure class="wide"><img src="img/route.jpg" alt="台北街道線框上的路線" width="1440" height="810" loading="lazy"><figcaption><b>路線</b>台北 101 到故宮，途中停一家咖啡店</figcaption></figure><figure class="wide"><img src="img/qr.jpg" alt="手機掃描用的 QR" width="1440" height="810" loading="lazy"><figcaption><b>帶走</b>用手機相機掃，整條路線在地圖打開</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">03</span><div><h3>交代完就去忙</h3><p class="muted">花時間的事在背景做，做好出聲叫你。成品是一份文件，能勾、能改，也能當成短片放。</p></div></div><div class="g2"><figure class="wide"><img src="img/doc.jpg" alt="一日行程文件" width="1440" height="810" loading="lazy"><figcaption><b>成品</b>一份可以改的一日行程</figcaption></figure><figure class="wide"><img src="img/film.jpg" alt="放映模式的珍珠奶茶" width="1440" height="810" loading="lazy"><figcaption><b>放映</b>一段一段講，邊講邊畫</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">04</span><div><h3>數字和紀錄都看得到</h3><p class="muted">走勢直接畫出來；問過的、盯著的、做好的，連成一張可以轉的星圖。</p></div></div><div class="g2"><figure class="wide"><img src="img/chart.jpg" alt="一週氣溫走勢" width="1440" height="810" loading="lazy"><figcaption><b>走勢</b>一週氣溫，最冷那天標出來</figcaption></figure><figure class="wide"><img src="img/stars.jpg" alt="星圖" width="1440" height="810" loading="lazy"><figcaption><b>星圖</b>點一顆就打開那件事</figcaption></figure></div></div><div class="tg"><div class="tgh"><span class="tn">05</span><div><h3>該你決定的，留給你按</h3><p class="muted">不能復原的動作停下來等。外觀、聲音、權限都在同一個設定裡，分成六頁。</p></div></div><div class="g2"><figure class="wide"><img src="img/permit.jpg" alt="刪除截圖前的批准卡" width="1440" height="810" loading="lazy"><figcaption><b>批准</b>大字寫要做的事，小字附實際內容</figcaption></figure><figure class="wide"><img src="img/looks.jpg" alt="設定裡的形態選項" width="1440" height="810" loading="lazy"><figcaption><b>設定</b>換形態、換顏色，改了馬上看得到</figcaption></figure></div></div></div>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+  <div class="eyebrow">How I worked</div>
+  <h2 id="h-method"><span class="nb">我決定做什麼、做到多好，</span><span class="nb">AI 負責做出來</span></h2>
+  <p>語音、畫面、系統整合和測試都由 AI 編碼代理實作。我負責每天真的用、把不順的地方講成需求，在方案之間選一個，並決定什麼時候停下來修。</p><div class="g2"><div class="card"><h3>合作規則</h3><ul class="plain"><li>碰到隱私、要下載、會明顯多花額度的，先問我</li><li>外觀給可以動的樣稿讓我挑，不用文字描述</li><li>我說「怪怪的」，先量出原因，再改</li><li>改完用測試、截圖、數字證明，不請我代為檢查</li><li>做錯直接說：錯在哪、影響多久</li></ul></div><div class="card"><h3>我做的判斷</h3><ul class="plain"><li>聽、說、打斷先做穩，功能排在後面</li><li>權限照「能不能復原」分，不照技術分類</li><li>答案的終點是「可以直接用」</li><li>不放本機小模型，寧可把句型寫清楚</li><li>一整版只修穩定度，不加功能</li></ul></div></div>
+</section>
+
+<section id="next" aria-labelledby="h-next">
+  <div class="eyebrow">What's next</div>
+  <h2 id="h-next">下一步</h2>
+  <ul class="plain"><li>發布公開版，找幾位 Mac 使用者從頭安裝，記錄卡在哪一步</li><li>在不同的客廳、不同的口音下量喚醒率，換掉合成場景的數字</li><li>記錄每天叫它幾次、哪些答案沒被用到，找出該拿掉的功能</li><li>補台灣口音、授權可以公開分享的聲音</li><li>評估手機上的入口，先看路上最常問的三件事</li></ul><div class="close"><div class="brand"><img src="img/icon.png" alt="" width="30" height="30"><span>Jarvis <small>語音助理</small></span></div><p class="muted">叫一聲，它就在。</p><p class="muted">Aron · 產品負責人。本頁畫面都是產品實際截圖，對話內容為示範。個人作品，和 Anthropic、Google、Apple、SpaceX、Marvel 沒有關係。地圖資料 © OpenStreetMap 貢獻者。</p></div>
+</section>
+
+</main>
+</div>
+
+<div class="mtoc" id="mtoc">
+  <div class="mpanel" id="mpanel" role="menu" aria-label="目錄"></div>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="目錄">
+    <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="bgc" cx="23" cy="23" r="21"/><circle class="pr" id="pr" cx="23" cy="23" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95"/></svg>
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>
+  </button>
+</div>
+
+<script>
+(() => {   // 目錄：目前章節標一條主色；手機版右下角圓環顯示讀到哪
+  const links = [...document.querySelectorAll("nav.toc a[href^='#']")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const panel = document.getElementById("mpanel"), box = document.getElementById("mtoc"), btn = document.getElementById("mbtn"), pr = document.getElementById("pr");
+  links.forEach((a, i) => {
+    const m = document.createElement("a");
+    m.href = a.getAttribute("href"); m.setAttribute("role", "menuitem");
+    m.innerHTML = a.textContent + "<span>" + String(i + 1).padStart(2, "0") + "</span>";
+    m.addEventListener("click", () => toggle(false));
+    panel.appendChild(m);
+  });
+  const mlinks = [...panel.querySelectorAll("a")];
+  const toggle = (open) => { box.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => toggle(!box.classList.contains("open")));
+  document.addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
+  document.addEventListener("click", e => { if (!box.contains(e.target)) toggle(false); });
+  const C = 131.95;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const y = scrollY + innerHeight * 0.3;
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.offsetTop <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    mlinks.forEach((a, i) => a.classList.toggle("on", i === cur));
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    pr.setAttribute("stroke-dashoffset", (C * (1 - p)).toFixed(2));
+  };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener("resize", update);
+  update();
+})();
+
+(() => {   // 語言切換：記住選擇（跟 Aron Lab 首頁共用 lab.lang），淡出後換到另一個語言的同一個章節
+  const secs = [...document.querySelectorAll("main section[id]")];
+  document.querySelectorAll("[data-lang-set]").forEach(a => a.addEventListener("click", e => {
+    if (a.getAttribute("aria-current") === "true") { e.preventDefault(); return; }
+    try { localStorage.setItem("lab.lang", a.dataset.langSet); } catch (err) { /* 無痕模式：靠網址的 ?lang= */ }
+    const y = scrollY + innerHeight * 0.3;
+    let id = "";
+    secs.forEach(s => { if (s.offsetTop <= y) id = s.id; });
+    const url = a.getAttribute("href") + (id ? "#" + id : "");
+    e.preventDefault();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { location.href = url; return; }
+    document.documentElement.classList.add("leaving");
+    setTimeout(() => { location.href = url; }, 200);
+  }));
+  addEventListener("pageshow", () => document.documentElement.classList.remove("leaving"));
+})();
+</script>
+</body>
+</html>

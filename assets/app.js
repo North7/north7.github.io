@@ -205,6 +205,7 @@
     health: '<svg viewBox="0 0 100 100"><path d="M0 100 A50 50 0 0 1 100 100 Z"/></svg>',
     work: '<svg viewBox="0 0 100 100"><polygon points="50,0 100,50 50,100 0,50"/></svg>',
     family: '<svg viewBox="0 0 100 100"><path d="M0 100V50a50 50 0 0 1 100 0v50z"/></svg>',
+    ai: '<svg viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 0a50 50 0 1 0 0 100A50 50 0 0 0 50 0zm0 26a24 24 0 1 1 0 48 24 24 0 0 1 0-48z"/></svg>',
   };
 
   // ── 首屏中間的幾何符號（2026-11-14 選定）：每個作品一個平塗的小圖形和一個動作。
@@ -224,6 +225,7 @@
     paypulse: () => '<circle class="hm2 hm-ring" cx="50" cy="50" r="20"/><circle class="hm1 hm-coin" cx="50" cy="50" r="20"/>',
     peelback: () => '<path class="hm2" d="M14 74L50 58 86 74 50 90z" opacity=".5"/><path class="hm2" d="M14 56L50 40 86 56 50 72z"/><path class="hm1 hm-hop" d="M14 34L50 18 66 25 67 44 50 52z"/>',
     everkeep: () => '<rect class="hm2" x="18" y="80" width="64" height="6"/><path class="ho1" d="M31 80V52a19 19 0 0 1 38 0v28" stroke-width="7" stroke-linecap="round"/><circle class="hm1 hm-hop" cx="50" cy="68" r="6.5"/>',
+    jarvis: () => `<circle class="ho2" cx="50" cy="50" r="31" stroke-width="4"/><circle class="hm2 hm-ring" cx="50" cy="50" r="14"/>${[-90, -25, 32, 88, 150, 205].map((a, i) => `<circle class="hm1 hm-sb" style="animation-delay:${i * 0.2}s" cx="${(50 + 31 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(50 + 31 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="${[7, 5, 6, 5, 7, 4.5][i]}"/>`).join('')}`,
   };
   const markOf = (p) => {
     const u = `hm${++hmN}`, f = MARKS[p.id];
